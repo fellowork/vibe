@@ -47,6 +47,7 @@ if command -v node >/dev/null 2>&1; then
 else
   brew install node@26
   source ~/.zprofile
+  npm install -g npm@latest
   INSTALLED+=(Node.js)
 fi
 
@@ -77,11 +78,25 @@ else
   INSTALLED+=(OpenCode)
 fi
 
-# 7. Store your identity in Git.
+# 7. OpenCode CLI (so `opencode` works in the terminal).
+mkdir -p ~/.local/bin
+ln -sf "/Applications/OpenCode.app/Contents/Resources/opencode-cli" ~/.local/bin/opencode
+
+# Make sure ~/.local/bin is on PATH, otherwise the command won't be found.
+if ! grep -qsF '.local/bin' ~/.zprofile; then
+  {
+    echo
+    echo 'export PATH="$HOME/.local/bin:$PATH"'
+  } >> ~/.zprofile
+fi
+source ~/.zprofile
+hash -r
+
+# 8. Store your identity in Git.
 git config --global user.name "$GIT_NAME"
 git config --global user.email "$GIT_EMAIL"
 
-# 8. Summary.
+# 9. Summary.
 echo
 if [ "${#INSTALLED[@]}" -gt 0 ]; then
   echo "Installed: ${INSTALLED[*]}"
