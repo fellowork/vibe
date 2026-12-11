@@ -63,7 +63,7 @@ fi
 if command -v pnpm >/dev/null 2>&1; then
   echo "pnpm is already installed."
 else
-  curl -fsSL https://get.pnpm.io | sudo sh -
+  npx get-pnpm
   INSTALLED+=(pnpm)
 fi
 
