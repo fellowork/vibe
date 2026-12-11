@@ -128,6 +128,33 @@ check_os() {
   [ "$(uname -s)" = "Darwin" ] || die "This installer targets macOS only (detected: $(uname -s))."
 }
 
+# Confirm admin access up front so a permission problem fails loudly here,
+# instead of halfway through the Homebrew install.
+check_sudo() {
+  # If credentials are already cached, don't bother prompting.
+  if sudo -n true 2>/dev/null; then
+    ok "Admin access already available."
+    return 0
+  fi
+
+  info "Installing to $(default_prefix) needs your admin password."
+  info "You'll be prompted once now; your password is not stored by this script."
+  if ! sudo -v; then
+    die "Couldn't get admin access. Make sure your account has administrator rights and enter the correct password."
+  fi
+  ok "Admin access confirmed."
+
+  # Keep the credential fresh in the background in case the install is slow
+  # (sudo's timestamp expires after a few minutes by default).
+  (
+    while true; do
+      sudo -n true
+      sleep 60
+      kill -0 "$$" 2>/dev/null || exit 0
+    done
+  ) 2>/dev/null &
+}
+
 # --- Main ---------------------------------------------------------------------
 
 main() {
@@ -151,18 +178,27 @@ main() {
   # Homebrew is not present — install it.
   step "2/3 · Installing Homebrew"
   info "No existing Homebrew found; downloading the official installer."
-  info "You may be prompted for your password (sudo) to create $(default_prefix)."
+  info "Homebrew installs to $(default_prefix), which requires admin access."
 
+  check_sudo
+
+  local rc=0
   if [ -t 0 ]; then
     /bin/bash -c "$(curl -fsSL "$HOMEBREW_INSTALL_URL")"
+    rc=$?
   else
     # stdin is not a TTY (we were piped in), so run the Homebrew installer
     # non-interactively; sudo will still ask for a password on the terminal.
     info "Running non-interactively (stdin is piped)."
     NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL "$HOMEBREW_INSTALL_URL")"
+    rc=$?
   fi
 
-  brew_bin="$(find_brew)" || die "Homebrew install finished but 'brew' was not found."
+  if [ "$rc" -ne 0 ]; then
+    die "Homebrew installation failed (exit code $rc). See the output above for details."
+  fi
+
+  brew_bin="$(find_brew)" || die "Homebrew install reported success, but 'brew' was not found at $(default_prefix)/bin/brew."
 
   step "3/3 · Configure"
   activate_brew "$brew_bin"
