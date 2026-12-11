@@ -71,6 +71,16 @@ else
   INSTALLED+=(pnpm)
 fi
 
+# Ensure pnpm's global bin directory is on PATH (required for `pnpm i -g`).
+PNPM_BIN="$(pnpm bin -g)"
+if [ -n "$PNPM_BIN" ] && ! grep -qsF "$PNPM_BIN" ~/.zprofile; then
+  {
+    echo
+    echo "export PATH=\"$PNPM_BIN:\$PATH\""
+  } >> ~/.zprofile
+fi
+source ~/.zprofile
+
 # 6. Vercel CLI.
 if command -v vercel >/dev/null 2>&1; then
   echo "Vercel CLI is already installed."
