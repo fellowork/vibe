@@ -6,5 +6,39 @@
   "lsp": true,
   "plugins": [
     "github:vercel/vercel-plugin"
-  ]
+  ],
+
+  // Default model (DeepSeek stays the primary; all DeepSeek models are selectable).
+  "model": "deepseek/deepseek-chat",
+
+  // Limit the model picker to Vercel AI Gateway + DeepSeek only.
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "vercel", "effect": "allow" },
+    { "action": "provider.use", "resource": "deepseek", "effect": "allow" }
+  ],
+
+  "providers": {
+  "gateway": {
+    "name": "AI Gateway",
+    "package": "@opencode/ai/providers/openai-compatible",
+    "settings": {
+      "baseURL": "https://ai-gateway.vercel.sh/v1",
+      "apiKey": "{env:AI_GATEWAY_API_KEY}"
+    },
+    "models": {
+      "gpt-5.2": { "modelID": "openai/gpt-5.2" },
+      "claude-sonnet-5.5": { "modelID": "anthropic/claude-sonnet-5.5" }
+    }
+  }
+},
+
+  "mcp": {
+    "servers": {
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v2/mcp"
+      }
+    }
+  }
 }
