@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — installs Homebrew + Git + Node.js and sets up your Git identity.
+# install.sh — installs Homebrew + Git + Node.js + pnpm + OpenCode, and sets up your Git identity.
 #
 # Usage:
 #   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/fellowork/vibe/main/install.sh)"
@@ -50,11 +50,38 @@ else
   INSTALLED+=(Node.js)
 fi
 
-# 5. Store your identity in Git.
+# 5. pnpm.
+if command -v pnpm >/dev/null 2>&1; then
+  echo "pnpm is already installed."
+else
+  npm install -g pnpm
+  INSTALLED+=(pnpm)
+fi
+
+# 6. OpenCode desktop app.
+if [ -d "/Applications/OpenCode.app" ]; then
+  echo "OpenCode is already installed."
+else
+  echo "Downloading OpenCode…"
+  DMG="/tmp/opencode-desktop.dmg"
+  MOUNT="/tmp/opencode-mount"
+
+  curl -L --progress-bar -o "$DMG" "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg"
+
+  hdiutil attach "$DMG" -nobrowse -quiet -mountpoint "$MOUNT"
+  APP="$(find "$MOUNT" -name "*.app" -print -quit)"
+  ditto "$APP" "/Applications/$(basename "$APP")"
+  hdiutil detach "$MOUNT" -quiet
+  rm -f "$DMG"
+  rmdir "$MOUNT" 2>/dev/null || true
+  INSTALLED+=(OpenCode)
+fi
+
+# 7. Store your identity in Git.
 git config --global user.name "$GIT_NAME"
 git config --global user.email "$GIT_EMAIL"
 
-# 6. Summary.
+# 8. Summary.
 echo
 if [ "${#INSTALLED[@]}" -gt 0 ]; then
   echo "Installed: ${INSTALLED[*]}"
