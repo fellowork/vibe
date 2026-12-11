@@ -63,19 +63,12 @@ fi
 if command -v pnpm >/dev/null 2>&1; then
   echo "pnpm is already installed."
 else
-  npm install -g pnpm
+  curl -fsSL https://get.pnpm.io | sh -
   INSTALLED+=(pnpm)
 fi
 
-# Add pnpm's global bin directory to PATH.
+# Make pnpm available in this session (the installer configures future shells).
 export PNPM_HOME="$HOME/Library/pnpm"
-if ! grep -qsF 'PNPM_HOME' ~/.zprofile; then
-  {
-    echo
-    echo 'export PNPM_HOME="$HOME/Library/pnpm"'
-    echo 'export PATH="$PNPM_HOME/bin:$PATH"'
-  } >> ~/.zprofile
-fi
 export PATH="$PNPM_HOME/bin:$PATH"
 
 # 6. Vercel CLI.
