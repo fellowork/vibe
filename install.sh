@@ -71,17 +71,9 @@ else
   INSTALLED+=(pnpm)
 fi
 
-# Configure pnpm's global bin directory and add it to PATH (this is what
-# `pnpm setup` does), so `pnpm i -g` can find it.
-export PNPM_HOME="$HOME/Library/pnpm"
-if ! grep -qsF 'PNPM_HOME' ~/.zprofile; then
-  {
-    echo
-    echo 'export PNPM_HOME="$HOME/Library/pnpm"'
-    echo 'export PATH="$PNPM_HOME:$PATH"'
-  } >> ~/.zprofile
-fi
-export PATH="$PNPM_HOME:$PATH"
+# Set up pnpm's shell integration (adds its global bin directory to PATH).
+pnpm setup
+source ~/.zshrc 2>/dev/null || true
 
 # 6. Vercel CLI.
 if command -v vercel >/dev/null 2>&1; then
