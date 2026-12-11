@@ -82,7 +82,7 @@ export PATH="$PNPM_HOME/bin:$PATH"
 if command -v vercel >/dev/null 2>&1; then
   echo "Vercel CLI is already installed."
 else
-  pnpm i -g vercel@latest
+  brew install --cask vercel
   INSTALLED+=(Vercel-CLI)
 fi
 
