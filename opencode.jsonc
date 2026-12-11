@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Enable built-in language servers. For TypeScript/JavaScript this starts
+  // the "typescript" server (and "eslint"/"oxlint" when those deps exist),
+  // which activate when matching file extensions are opened.
+  "lsp": true,
+  "plugins": [
+    "github:vercel/vercel-plugin"
+  ]
+}
