@@ -88,8 +88,9 @@ else
 fi
 
 # 8. Environment variables from the connection string.
-VERCEL_TOKEN="$(CONNECTION_STRING="$CONNECTION_STRING" node -e 'try{process.stdout.write(JSON.parse(process.env.CONNECTION_STRING||"{}").vercel_token||"")}catch(e){}')"
-GH_TOKEN="$(CONNECTION_STRING="$CONNECTION_STRING" node -e 'try{process.stdout.write(JSON.parse(process.env.CONNECTION_STRING||"{}").github_token||"")}catch(e){}')"
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/parse-connection.js" -o /tmp/parse-connection.js
+PARSE_OUTPUT="$(CONNECTION_STRING="$CONNECTION_STRING" node /tmp/parse-connection.js)" || { echo "Failed to parse the connection string." >&2; exit 1; }
+eval "$PARSE_OUTPUT"
 
 set_env VERCEL_TOKEN "$VERCEL_TOKEN"
 set_env GH_TOKEN "$GH_TOKEN"
@@ -133,8 +134,6 @@ curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc
 sudo mv /tmp/opencode.jsonc /etc/opencode/opencode.jsonc
 
 # 12. Import OpenCode credentials from the connection string.
-OPENCODE_CREDS="$(CONNECTION_STRING="$CONNECTION_STRING" node -e 'try{process.stdout.write(JSON.stringify(JSON.parse(process.env.CONNECTION_STRING||"{}").opencode_creds||[]))}catch(e){}')"
-
 if [ -n "$OPENCODE_CREDS" ] && [ "$OPENCODE_CREDS" != "[]" ]; then
   echo "$OPENCODE_CREDS" > /tmp/opencode-creds.json
   opencode auth import /tmp/opencode-creds.json
