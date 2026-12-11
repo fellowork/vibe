@@ -129,9 +129,8 @@ source ~/.zprofile
 hash -r
 
 # 11. Shared OpenCode config (downloaded from this repo).
-sudo mkdir -p /etc/opencode
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc" -o /tmp/opencode.jsonc
-sudo mv /tmp/opencode.jsonc /etc/opencode/opencode.jsonc
+mkdir -p ~/.config/opencode
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc" -o ~/.config/opencode/opencode.json
 
 # 12. Import OpenCode credentials from the connection string.
 if [ -n "$OPENCODE_CREDS" ] && [ "$OPENCODE_CREDS" != "[]" ]; then
