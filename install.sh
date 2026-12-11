@@ -31,8 +31,12 @@ else
   source ~/.zprofile
 fi
 
-# 3. Install Git.
+# 3. Install Git and Node.js.
 brew install git
+source ~/.zprofile
+
+brew install node@26
+source ~/.zprofile
 
 # 4. Store your identity in Git.
 git config --global user.name "$GIT_NAME"
