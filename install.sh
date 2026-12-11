@@ -10,12 +10,10 @@ set -eu
 
 INSTALLED=()
 
-# Write/update an environment variable in the shell profile (available in all shells).
+# Write an environment variable to the shell profile (available in all shells).
 set_env() {
   local name="$1" value="$2"
-  if [ -n "$value" ]; then
-    touch ~/.zprofile
-    sed -i '' "/^export ${name}=/d" ~/.zprofile
+  if [ -n "$value" ] && ! grep -qsF "export ${name}=" ~/.zprofile; then
     echo "export ${name}=\"${value}\"" >> ~/.zprofile
   fi
 }
@@ -49,7 +47,6 @@ if command -v git >/dev/null 2>&1; then
   echo "Git is already installed."
 else
   brew install git
-  source ~/.zprofile
   INSTALLED+=(Git)
 fi
 
@@ -58,7 +55,6 @@ if command -v node >/dev/null 2>&1; then
   echo "Node.js is already installed."
 else
   brew install node@26
-  source ~/.zprofile
   npm install -g npm@latest
   INSTALLED+=(Node.js)
 fi
@@ -71,9 +67,16 @@ else
   INSTALLED+=(pnpm)
 fi
 
-# Set up pnpm's shell integration (adds its global bin directory to PATH).
-pnpm setup
-source ~/.zshrc 2>/dev/null || true
+# Add pnpm's global bin directory to PATH.
+export PNPM_HOME="$HOME/Library/pnpm"
+if ! grep -qsF 'PNPM_HOME' ~/.zprofile; then
+  {
+    echo
+    echo 'export PNPM_HOME="$HOME/Library/pnpm"'
+    echo 'export PATH="$PNPM_HOME/bin:$PATH"'
+  } >> ~/.zprofile
+fi
+export PATH="$PNPM_HOME/bin:$PATH"
 
 # 6. Vercel CLI.
 if command -v vercel >/dev/null 2>&1; then
@@ -88,7 +91,6 @@ if command -v gh >/dev/null 2>&1; then
   echo "GitHub CLI is already installed."
 else
   brew install gh
-  source ~/.zprofile
   INSTALLED+=(GitHub-CLI)
 fi
 
@@ -98,7 +100,6 @@ GH_TOKEN="$(CONNECTION_STRING="$CONNECTION_STRING" node -e 'try{process.stdout.w
 
 set_env VERCEL_TOKEN "$VERCEL_TOKEN"
 set_env GH_TOKEN "$GH_TOKEN"
-source ~/.zprofile
 
 # 9. OpenCode desktop app.
 if [ -d "/Applications/OpenCode.app" ]; then
