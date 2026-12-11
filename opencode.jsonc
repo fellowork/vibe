@@ -14,18 +14,10 @@
   // Limit the model picker to Vercel AI Gateway + DeepSeek only.
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
-    { "action": "provider.use", "resource": "vercel", "effect": "allow" },
+    { "action": "provider.use", "resource": "vercel", "effect": "deny" },
+    { "action": "provider.use", "resource": "vercel anthropic/*", "effect": "allow" },
     { "action": "provider.use", "resource": "deepseek", "effect": "allow" }
   ],
-
-  "providers": {
-  "vercel": {
-    "models": {
-      "anthropic/claude-sonnet-5": { "disabled": true },
-      "openai/gpt-5.2": { "disabled": false }
-    }
-  }
-},
 
   "mcp": {
     "servers": {
