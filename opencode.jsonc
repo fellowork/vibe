@@ -19,16 +19,10 @@
   ],
 
   "providers": {
-  "gateway": {
-    "name": "AI Gateway",
-    "package": "@opencode/ai/providers/openai-compatible",
-    "settings": {
-      "baseURL": "https://ai-gateway.vercel.sh/v1",
-      "apiKey": "{env:AI_GATEWAY_API_KEY}"
-    },
+  "vercel": {
     "models": {
-      "gpt-5.2": { "modelID": "openai/gpt-5.2" },
-      "claude-sonnet-5.5": { "modelID": "anthropic/claude-sonnet-5.5" }
+      "anthropic/claude-sonnet-5": { "disabled": true },
+      "openai/gpt-5.2": { "disabled": false }
     }
   }
 },
