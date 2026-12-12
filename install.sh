@@ -92,6 +92,8 @@ curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/parse-connecti
 PARSE_OUTPUT="$(CONNECTION_STRING="$CONNECTION_STRING" node /tmp/parse-connection.js)" || { echo "Failed to parse the connection string." >&2; exit 1; }
 eval "$PARSE_OUTPUT"
 
+set_env DEEPSEEK_API_KEY "$DEEPSEEK_API_KEY"
+set_env AI_GATEWAY_API_KEY "$AI_GATEWAY_API_KEY"
 set_env VERCEL_TOKEN "$VERCEL_TOKEN"
 set_env GH_TOKEN "$GH_TOKEN"
 
@@ -132,18 +134,11 @@ hash -r
 mkdir -p ~/.config/opencode
 curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc" -o ~/.config/opencode/opencode.json
 
-# 12. Import OpenCode credentials from the connection string.
-if [ -n "$OPENCODE_CREDS" ] && [ "$OPENCODE_CREDS" != "[]" ]; then
-  echo "$OPENCODE_CREDS" > /tmp/opencode-creds.json
-  opencode auth import /tmp/opencode-creds.json
-  rm -f /tmp/opencode-creds.json
-fi
-
-# 13. Store your identity in Git.
+# 12. Store your identity in Git.
 git config --global user.name "$GIT_NAME"
 git config --global user.email "$GIT_EMAIL"
 
-# 14. Summary.
+# 13. Summary.
 echo
 if [ "${#INSTALLED[@]}" -gt 0 ]; then
   echo "Installed: ${INSTALLED[*]}"

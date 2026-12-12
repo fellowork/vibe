@@ -40,9 +40,11 @@ try {
 }
 
 const q = (s) => "'" + String(s).replace(/'/g, "'\\''") + "'";
+const val = (k) => (typeof data[k] === "string" ? data[k] : "");
 
 process.stdout.write(
-  "VERCEL_TOKEN=" + q(typeof data.vercel_token === "string" ? data.vercel_token : "") + "\n" +
-  "GH_TOKEN=" + q(typeof data.github_token === "string" ? data.github_token : "") + "\n" +
-  "OPENCODE_CREDS=" + q(JSON.stringify(Array.isArray(data.opencode_creds) ? data.opencode_creds : [])) + "\n"
+  "DEEPSEEK_API_KEY=" + q(val("deepseek_api_key")) + "\n" +
+  "AI_GATEWAY_API_KEY=" + q(val("ai_gateway_api_key")) + "\n" +
+  "VERCEL_TOKEN=" + q(val("vercel_token")) + "\n" +
+  "GH_TOKEN=" + q(val("github_token")) + "\n"
 );
