@@ -18,9 +18,11 @@ app in one go.
 4. Create a private GitHub repository in the `fellow-vibe` org and push the
    first commit:
    `gh repo create fellow-vibe/<name> --private --source=. --remote=origin --push`
-5. Connect Vercel so it deploys on every push (see AGENTS.md):
-   `vercel project add <name>`, then `vercel git connect <repo-url>`. Never use
-   `vercel link` or any login/OAuth command.
+5. Create the Vercel project and connect it to the GitHub repo so deploys run
+   automatically on every push (see AGENTS.md):
+   `vercel project add <name>`
+   `vercel git connect https://github.com/fellow-vibe/<name>.git`
+   Never use `vercel link` or any login/OAuth command.
 6. Start the local dev server and open the preview in the browser so the user
    sees the app live while you work.
 7. Build the app **iteratively, one feature at a time**. After each step, show

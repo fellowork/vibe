@@ -48,12 +48,14 @@ understand Git, Vercel, code, or technical terms.
 3. Create a private GitHub repository in the `fellow-vibe` org and push the
    first commit:
    `gh repo create fellow-vibe/<name> --private --source=. --remote=origin --push`
-4. Create the Vercel project and connect the repository so Vercel deploys
-   automatically on every push:
+4. Create the Vercel project and connect it to the GitHub repo. This
+   connection is what makes Vercel deploy automatically on every push
+   (`dev` → preview, `main` → production):
    `vercel project add <name>`
-   `vercel git connect <repo-url>`
+   `vercel git connect https://github.com/fellow-vibe/<name>.git`
    Use `--yes` / `--non-interactive` and target the project explicitly instead
-   of relying on `vercel link`.
+   of relying on `vercel link`. Confirm the connection succeeded before moving
+   on.
 5. Push `dev` for the first preview, then merge to `main` for the first live
    version.
 
