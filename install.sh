@@ -10,12 +10,17 @@ set -eu
 
 INSTALLED=()
 
-# Write an environment variable to the shell profile (available in all shells).
+SHELL_ENV="$HOME/.zshrc"
+
+# Write an environment variable to ~/.zshrc. Idempotent: re-running with a
+# new value overwrites the previous one.
 set_env() {
   local name="$1" value="$2"
-  if [ -n "$value" ] && ! grep -qsF "export ${name}=" ~/.zprofile; then
-    echo "export ${name}=\"${value}\"" >> ~/.zprofile
-  fi
+  [ -n "$value" ] || return 0
+  [ -f "$SHELL_ENV" ] || : > "$SHELL_ENV"
+  grep -v "^export ${name}=" "$SHELL_ENV" > "$SHELL_ENV.tmp" 2>/dev/null || true
+  mv "$SHELL_ENV.tmp" "$SHELL_ENV"
+  printf 'export %s="%s"\n' "$name" "$value" >> "$SHELL_ENV"
 }
 
 # 1. Ask for your Git identity and connection string first.
