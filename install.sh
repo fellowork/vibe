@@ -135,15 +135,30 @@ fi
 source ~/.zprofile
 hash -r
 
-# 11. Shared OpenCode config (downloaded from this repo).
+# 11. Register the API keys with the OpenCode background server.
+# The server is launched by the OpenCode desktop app (not your shell), so it
+# never reads ~/.zshrc. `service set env` writes the keys into the server's
+# own managed environment, which it reads regardless of how it was started.
+[ -n "$DEEPSEEK_API_KEY" ] && "$HOME/.local/bin/opencode" service set env DEEPSEEK_API_KEY "$DEEPSEEK_API_KEY"
+[ -n "$AI_GATEWAY_API_KEY" ] && "$HOME/.local/bin/opencode" service set env AI_GATEWAY_API_KEY "$AI_GATEWAY_API_KEY"
+
+# 12. Shared OpenCode config, global instructions, and skills.
 mkdir -p ~/.config/opencode
 curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc" -o ~/.config/opencode/opencode.json
 
-# 12. Store your identity in Git.
+# Global instructions (applies to every project).
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/AGENTS.md" -o ~/.config/opencode/AGENTS.md
+
+# Global skills.
+mkdir -p ~/.config/opencode/skills/new-app ~/.config/opencode/skills/ship
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/new-app/SKILL.md" -o ~/.config/opencode/skills/new-app/SKILL.md
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/ship/SKILL.md" -o ~/.config/opencode/skills/ship/SKILL.md
+
+# 13. Store your identity in Git.
 git config --global user.name "$GIT_NAME"
 git config --global user.email "$GIT_EMAIL"
 
-# 13. Summary.
+# 14. Summary.
 echo
 if [ "${#INSTALLED[@]}" -gt 0 ]; then
   echo "Installed: ${INSTALLED[*]}"
