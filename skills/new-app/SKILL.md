@@ -1,6 +1,6 @@
 ---
 name: new-app
-description: Create a new app from scratch. Set up a fast running skeleton, show it to the user, then build it out step by step with them.
+description: Create a new app from scratch. Set up a fast running skeleton, show it to the user in the browser immediately, then build it out step by step with them.
 ---
 
 # New App
@@ -13,18 +13,19 @@ app in one go.
 1. Ask the user what kind of app they want and what to name it.
 2. Scaffold a minimal, empty **Next.js + TypeScript** app in a fresh directory,
    using **pnpm** (the default stack — switch only if the app needs something
-   else). Keep the first version tiny — just enough to run.
-3. Initialize Git, set the default branch to `main`, and create `dev`.
-4. Create a private GitHub repository in the `fellow-vibe` org and push the
+   else). Keep it tiny — just enough to run.
+3. **Immediately** start the local dev server and open the app in the browser,
+   so the user sees the running app and watches progress. Do this before any
+   Git, GitHub, or Vercel setup.
+4. Initialize Git, set the default branch to `main`, and create `dev`.
+5. Create a private GitHub repository in the `fellow-vibe` org and push the
    first commit:
    `gh repo create fellow-vibe/<name> --private --source=. --remote=origin --push`
-5. Create the Vercel project and connect it to the GitHub repo so deploys run
+6. Create the Vercel project and connect it to the GitHub repo so deploys run
    automatically on every push (see AGENTS.md):
    `vercel project add <name>`
    `vercel git connect https://github.com/fellow-vibe/<name>.git`
    Never use `vercel link` or any login/OAuth command.
-6. Start the local dev server and open the preview in the browser so the user
-   sees the app live while you work.
 7. Build the app **iteratively, one feature at a time**. After each step, show
    the user what changed and ask what to do next (ping-pong). If anything is
    unclear, ask — do not guess.
@@ -32,7 +33,8 @@ app in one go.
 
 ## Notes
 
-- Get something on screen fast so the user sees progress immediately.
+- The running app in the browser comes **first** — before Git, GitHub, or
+  Vercel. Get something on screen fast so the user sees progress immediately.
 - Apply the **fellowork Design Guide** skill for all styling and UI.
 - Speak the user's language; never show Git/Vercel internals or technical
   details.

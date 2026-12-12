@@ -1,0 +1,30 @@
+{
+  "skills": [
+    {
+      "name": "new-app",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "ship",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "persistence",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "fellowork-design",
+      "version": "1",
+      "files": [
+        "SKILL.md",
+        "references/colors.md",
+        "references/typography.md",
+        "references/layout.md",
+        "references/components.md"
+      ]
+    }
+  ]
+}

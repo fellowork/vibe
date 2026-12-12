@@ -171,18 +171,11 @@ download_files() {
   printf "\n"
 }
 
-# 12. Shared OpenCode config, global instructions, and skills.
+# 12. Shared OpenCode config. The instructions (AGENTS.md) and skills are
+# fetched by OpenCode directly from this repo via the `instructions` and
+# `skills` entries in the config, so they stay up to date without reinstalling.
 download_files <<EOF
 https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc $HOME/.config/opencode/opencode.json
-https://raw.githubusercontent.com/fellowork/vibe/main/AGENTS.md $HOME/.config/opencode/AGENTS.md
-https://raw.githubusercontent.com/fellowork/vibe/main/skills/new-app/SKILL.md $HOME/.config/opencode/skills/new-app/SKILL.md
-https://raw.githubusercontent.com/fellowork/vibe/main/skills/ship/SKILL.md $HOME/.config/opencode/skills/ship/SKILL.md
-https://raw.githubusercontent.com/fellowork/vibe/main/skills/persistence/SKILL.md $HOME/.config/opencode/skills/persistence/SKILL.md
-https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/SKILL.md $HOME/.config/opencode/skills/fellowork-design/SKILL.md
-https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/colors.md $HOME/.config/opencode/skills/fellowork-design/references/colors.md
-https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/typography.md $HOME/.config/opencode/skills/fellowork-design/references/typography.md
-https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/layout.md $HOME/.config/opencode/skills/fellowork-design/references/layout.md
-https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/components.md $HOME/.config/opencode/skills/fellowork-design/references/components.md
 EOF
 
 # 13. Store your identity in Git.

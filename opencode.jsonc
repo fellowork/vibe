@@ -5,6 +5,12 @@
     "github:vercel/vercel-plugin"
   ],
   "model": "deepseek/deepseek-v4-pro",
+  "instructions": [
+    "https://raw.githubusercontent.com/fellowork/vibe/main/AGENTS.md"
+  ],
+  "skills": [
+    "https://raw.githubusercontent.com/fellowork/vibe/main/skills/"
+  ],
   "policies": [
     {
       "action": "provider.use",
@@ -66,132 +72,57 @@
     {
       "action": "shell",
       "resource": "*vercel *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel teams *",
       "effect": "deny"
     },
     {
       "action": "shell",
-      "resource": "*vercel --version",
+      "resource": "*vercel teams ls *",
       "effect": "allow"
     },
     {
       "action": "shell",
-      "resource": "*vercel whoami *",
-      "effect": "allow"
+      "resource": "*vercel alias *",
+      "effect": "deny"
     },
     {
       "action": "shell",
-      "resource": "*vercel project add *",
-      "effect": "allow"
+      "resource": "*vercel domains *",
+      "effect": "deny"
     },
     {
       "action": "shell",
-      "resource": "*vercel project ls *",
-      "effect": "allow"
+      "resource": "*vercel rm *",
+      "effect": "ask"
     },
     {
       "action": "shell",
-      "resource": "*vercel project inspect *",
-      "effect": "allow"
+      "resource": "*vercel remove *",
+      "effect": "ask"
     },
     {
       "action": "shell",
-      "resource": "*vercel git connect *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel env add *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel env ls *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel env update *",
-      "effect": "allow"
+      "resource": "*vercel project rm *",
+      "effect": "ask"
     },
     {
       "action": "shell",
       "resource": "*vercel env rm *",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "shell",
-      "resource": "*vercel env pull *",
-      "effect": "allow"
+      "resource": "*vercel integration resource delete *",
+      "effect": "ask"
     },
     {
       "action": "shell",
-      "resource": "*vercel pull *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel deploy *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel --prod *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel promote *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel ls *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel list *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel inspect *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel logs *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel storage *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel blob *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel integration list *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel integration discover *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel integration open *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel integration accept-terms *",
-      "effect": "allow"
+      "resource": "*vercel integration remove *",
+      "effect": "ask"
     },
     {
       "action": "shell",
@@ -205,23 +136,13 @@
     },
     {
       "action": "shell",
-      "resource": "*vercel integration resource delete *",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel remove *",
-      "effect": "ask"
-    },
-    {
-      "action": "shell",
-      "resource": "*vercel rm *",
+      "resource": "*vercel buy *",
       "effect": "ask"
     },
     {
       "action": "shell",
       "resource": "*git push * main *",
-      "effect": "ask"
+      "effect": "allow"
     },
     {
       "action": "shell",

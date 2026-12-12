@@ -35,6 +35,23 @@ Then use Prisma ORM with the MongoDB connector.
 > yet. Use the latest **Prisma v6** release (6.x) for MongoDB projects. Do not
 > upgrade to Prisma v7.
 
+## Prisma in the build and dev scripts
+
+`prisma generate` must run before every build and dev, or the Prisma client is
+missing/stale and the app breaks (Vercel runs the build during deploy, so this
+is critical). Add it first in `package.json`, keeping `next build` / `next dev`
+last:
+
+```json
+"scripts": {
+  "build": "prisma generate && tsc --noEmit && next build",
+  "dev": "prisma generate && next dev"
+}
+```
+
+Any other steps (lint, etc.) go in the middle. Never let a build or dev start
+without `prisma generate` first.
+
 ## Other databases — only when MongoDB does not fit
 
 - Relational/SQL → Neon Postgres (`vercel install neon`) or Prisma Postgres

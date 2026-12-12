@@ -63,11 +63,16 @@ understand Git, Vercel, code, or technical terms.
 
 1. **Local** — start the local dev server and open the app in a browser. Keep
    that tab open while you make changes, so the user sees each change appear
-   directly (hot reload). Never leave them without a visible app.
+   directly (hot reload). Let the user try the app out themselves — do not
+   write smoke-test or automated test scripts they cannot understand. Never
+   leave them without a visible app.
 2. **Preview** — when there is something to show, push `dev`; Vercel builds a
-   preview deployment. Share its URL with the user.
+   preview deployment. Share the branch-based URL (it contains the branch name,
+   e.g. `…-git-dev-…`), not the random-ID URL, so the user can tell it is the
+   preview.
 3. **Live** — ask the user whether they want to go live, and only after they
-   agree, merge `dev` into `main` and push.
+   agree, merge `dev` into `main` and push. Share the production URL (the clean
+   project domain, e.g. `my-app.vercel.app`), so it is clearly the live site.
 
 ## Environment variables and secrets
 
@@ -83,8 +88,16 @@ understand Git, Vercel, code, or technical terms.
 
 - Use **pnpm** as the default package manager for Node projects (not npm).
 - Write all code and code comments in English.
+- Do not add `cacheComponents: true`, `partialPrerendering: true`, or other
+  experimental/caching flags to `next.config.ts` unless explicitly asked. Do
+  not modify config files you do not need to change.
 - Apply the **fellowork Design Guide** skill as the default style for all apps
   — colors, typography, spacing, and components.
+- Let the user test the app themselves in the browser; do not write smoke-test
+  or automated test scripts they cannot understand.
+- Share branch-based preview URLs (with the branch name) and the clean
+  production domain for live — never random-ID URLs — so the user can tell
+  preview from production.
 - Never edit the global `AGENTS.md` (`~/.config/opencode/AGENTS.md`); you may
   only add or edit an `AGENTS.md` inside the current project.
 - Manage GitHub and Vercel only through their dedicated CLIs (`gh` and
@@ -93,8 +106,6 @@ understand Git, Vercel, code, or technical terms.
   Persistence skill.
 - If a `gh` or `vercel` command fails with a permissions or auth error, stop
   and ask the user — do not fall back to REST API calls or try to bypass it.
-- `gh` and `vercel` are limited to the commands described here; anything else
-  with them is blocked.
 - Destructive commands (deleting files, `git reset --hard`, force-push) ask for
   confirmation.
 - Deploy a preview before going live, and confirm with the user before touching
