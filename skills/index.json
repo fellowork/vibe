@@ -2,12 +2,12 @@
   "skills": [
     {
       "name": "new-app",
-      "version": "1",
+      "version": "2",
       "files": ["SKILL.md"]
     },
     {
       "name": "ship",
-      "version": "1",
+      "version": "2",
       "files": ["SKILL.md"]
     },
     {

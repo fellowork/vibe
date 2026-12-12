@@ -42,15 +42,21 @@ understand Git, Vercel, code, or technical terms.
 
 ## Starting a new app
 
+Follow the **new-app** skill for the full step-by-step flow. The essentials:
+
 1. Scaffold the app in a fresh directory, using **pnpm** as the package
    manager (not npm). The default stack is **Next.js + TypeScript**, with
    **MongoDB + Prisma** for data (best fit with Vercel) — use it unless the app
    clearly needs something else.
-2. Initialize Git, set the default branch to `main`, and create `dev`.
-3. Create a private GitHub repository in the `fellow-vibe` org and push the
+2. **Immediately** start the local dev server and open the app with the OpenCode
+   browser tool — call `browser.tabs.open` with the localhost URL — so the user
+   sees the running app directly. If that is not possible, give the URL to the
+   user to open themselves. Do this before any Git, GitHub, or Vercel setup.
+3. Initialize Git, set the default branch to `main`, and create `dev`.
+4. Create a private GitHub repository in the `fellow-vibe` org and push the
    first commit:
    `gh repo create fellow-vibe/<name> --private --source=. --remote=origin --push`
-4. Create the Vercel project and connect it to the GitHub repo. This
+5. Create the Vercel project and connect it to the GitHub repo. This
    connection is what makes Vercel deploy automatically on every push
    (`dev` → preview, `main` → production):
    `vercel project add <name>`
@@ -58,17 +64,20 @@ understand Git, Vercel, code, or technical terms.
    Use `--yes` / `--non-interactive` and target the project explicitly instead
    of relying on `vercel link`. Confirm the connection succeeded before moving
    on.
-5. Push `dev` for the first preview, then merge to `main` for the first live
+6. Push `dev` for the first preview, then merge to `main` for the first live
    version.
 
 ## Development flow (local → preview → live)
 
-1. **Local** — start the local dev server and open the app in a browser as soon
-   as possible: open the localhost URL in the OpenCode browser, or give the URL
-   to the user to open themselves. Keep it open while you make changes, so the
-   user sees each change appear directly (hot reload). Let the user try the app
-   out themselves — do not write smoke-test or automated test scripts they
-   cannot understand. Never leave them without a visible app.
+This is the rhythm for every change. Follow the **ship** skill to deploy.
+
+1. **Local** — start the local dev server and open the app with the OpenCode
+   browser tool as soon as possible: call `browser.tabs.open` with the localhost
+   URL, or give the URL to the user to open themselves if that is not possible.
+   Keep it open while you make changes, so the user sees each change appear
+   directly (hot reload). Let the user try the app out themselves — do not
+   write smoke-test or automated test scripts they cannot understand. Never
+   leave them without a visible app.
 2. **Preview** — when there is something to show, push `dev`; Vercel builds a
    preview deployment. Share the branch-based URL (it contains the branch name,
    e.g. `…-git-dev-…`), not the random-ID URL, so the user can tell it is the
@@ -94,8 +103,8 @@ understand Git, Vercel, code, or technical terms.
 - Do not add `cacheComponents: true`, `partialPrerendering: true`, or other
   experimental/caching flags to `next.config.ts` unless explicitly asked. Do
   not modify config files you do not need to change.
-- Apply the **fellowork Design Guide** skill as the default style for all apps
-  — colors, typography, spacing, and components.
+- Apply the **fellowork-design** skill (the fellowork Design Guide) as the
+  default style for all apps — colors, typography, spacing, and components.
 - Let the user test the app themselves in the browser; do not write smoke-test
   or automated test scripts they cannot understand.
 - Share branch-based preview URLs (with the branch name) and the clean
@@ -106,7 +115,7 @@ understand Git, Vercel, code, or technical terms.
 - Manage GitHub and Vercel only through their dedicated CLIs (`gh` and
   `vercel`) — never through REST APIs (`gh api`, `vercel api`, or raw `curl`).
   The only exception is the MongoDB Atlas auto-provision call in the
-  Persistence skill.
+  **persistence** skill.
 - If a `gh` or `vercel` command fails with a permissions or auth error, stop
   and ask the user — do not fall back to REST API calls or try to bypass it.
 - Destructive commands (deleting files, `git reset --hard`, force-push) ask for

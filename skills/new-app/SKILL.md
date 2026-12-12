@@ -14,10 +14,11 @@ app in one go.
 2. Scaffold a minimal, empty **Next.js + TypeScript** app in a fresh directory,
    using **pnpm** (the default stack — switch only if the app needs something
    else). Keep it tiny — just enough to run.
-3. **Immediately** start the local dev server and open the app in the browser
-   (open the localhost URL in the OpenCode browser, or give the URL to the user
-   to open themselves), so the user sees the running app and watches progress.
-   Do this before any Git, GitHub, or Vercel setup.
+3. **Immediately** start the local dev server and open the app with the OpenCode
+   browser tool — call `browser.tabs.open` with the localhost URL — so the user
+   sees the running app and watches progress. If that is not possible, give the
+   URL to the user to open themselves. Do this before any Git, GitHub, or
+   Vercel setup.
 4. Initialize Git, set the default branch to `main`, and create `dev`.
 5. Create a private GitHub repository in the `fellow-vibe` org and push the
    first commit:
@@ -36,7 +37,7 @@ app in one go.
 
 - The running app in the browser comes **first** — before Git, GitHub, or
   Vercel. Get something on screen fast so the user sees progress immediately.
-- Apply the **fellowork Design Guide** skill for all styling and UI.
+- Apply the **fellowork-design** skill for all styling and UI.
 - Speak the user's language; never show Git/Vercel internals or technical
   details.
 - Do not build the whole app at once — go step by step with the user.
