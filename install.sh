@@ -154,6 +154,14 @@ mkdir -p ~/.config/opencode/skills/new-app ~/.config/opencode/skills/ship
 curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/new-app/SKILL.md" -o ~/.config/opencode/skills/new-app/SKILL.md
 curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/ship/SKILL.md" -o ~/.config/opencode/skills/ship/SKILL.md
 
+# Design guide skill + references.
+mkdir -p ~/.config/opencode/skills/fellowork-design/references
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/SKILL.md" -o ~/.config/opencode/skills/fellowork-design/SKILL.md
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/colors.md" -o ~/.config/opencode/skills/fellowork-design/references/colors.md
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/typography.md" -o ~/.config/opencode/skills/fellowork-design/references/typography.md
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/layout.md" -o ~/.config/opencode/skills/fellowork-design/references/layout.md
+curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/components.md" -o ~/.config/opencode/skills/fellowork-design/references/components.md
+
 # 13. Store your identity in Git.
 git config --global user.name "$GIT_NAME"
 git config --global user.email "$GIT_EMAIL"

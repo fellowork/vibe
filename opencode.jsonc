@@ -249,6 +249,7 @@
         "url": "https://mcp.atlassian.com/v2/mcp"
       },
       "Figma": {
+        "type": "remote",
         "url": "https://mcp.figma.com/mcp"
       }
     }
