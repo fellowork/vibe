@@ -68,7 +68,7 @@ fi
 if command -v pnpm >/dev/null 2>&1; then
   echo "pnpm is already installed."
 else
-  npx get-pnpm
+  npx -y get-pnpm
   INSTALLED+=(pnpm)
 fi
 

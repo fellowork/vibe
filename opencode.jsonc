@@ -76,6 +76,11 @@
     },
     {
       "action": "shell",
+      "resource": "*vercel add *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
       "resource": "*vercel teams *",
       "effect": "deny"
     },

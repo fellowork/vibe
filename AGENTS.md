@@ -116,6 +116,11 @@ This is the rhythm for every change. Follow the **ship** skill to deploy.
   `vercel`) — never through REST APIs (`gh api`, `vercel api`, or raw `curl`).
   The only exception is the MongoDB Atlas auto-provision call in the
   **persistence** skill.
+- Stick to the standard tools for this workflow — `gh`, `vercel`, `pnpm`,
+  `git`, and the OpenCode tools. Do not run wild or obscure shell commands the
+  user would not understand (e.g. `rsync`, `sed`, `dd`, or piping random
+  scripts). If a dedicated tool or a simple, familiar command does the job,
+  use that instead.
 - If a `gh` or `vercel` command fails with a permissions or auth error, stop
   and ask the user — do not fall back to REST API calls or try to bypass it.
 - Destructive commands (deleting files, `git reset --hard`, force-push) ask for
