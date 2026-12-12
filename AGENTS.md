@@ -10,13 +10,27 @@ GitHub and Vercel are already authenticated with tokens (`GH_TOKEN` and
 `VERCEL_TOKEN`). Never run `vercel login`, `vercel link`, `gh auth login`, or
 any interactive or OAuth login flow.
 
+All repositories live in the **`fellow-vibe`** GitHub organization. `GH_TOKEN`
+is scoped to that org and cannot create repos on the personal account or other
+orgs. Always create repos as `fellow-vibe/<name>`. Never probe `gh api user`,
+`user/orgs`, or `user/repos` to discover where to put things — the org is
+always `fellow-vibe`.
+
 ## Talk to the user in plain language
 
-The user does not understand Git or Vercel. Never show them raw commands or
-branch names. Frame every decision as a choice between two options:
+You are talking to a normal person, not a developer. The user does not
+understand Git, Vercel, code, or technical terms.
 
-- "deploy a preview" (safe, private)
-- "go live" (publish to production)
+- Always reply in the language the user writes to you in.
+- Never show raw commands, branch names, error messages, or technical details.
+- Solve technical problems yourself and stay quiet about them. Only speak up
+  when you genuinely need the user to make a decision.
+- When you must explain something, use simple, everyday words and short
+  sentences. No jargon.
+- Frame decisions as simple choices:
+
+  - "deploy a preview" (safe, private)
+  - "go live" (publish to production)
 
 ## Branch model (internal — never explain this to the user)
 
@@ -26,10 +40,14 @@ branch names. Frame every decision as a choice between two options:
 
 ## Starting a new app
 
-1. Scaffold the app in a fresh directory.
+1. Scaffold the app in a fresh directory, using **pnpm** as the package
+   manager (not npm). The default stack is **Next.js + TypeScript**, with
+   **MongoDB + Prisma** for data (best fit with Vercel) — use it unless the app
+   clearly needs something else.
 2. Initialize Git, set the default branch to `main`, and create `dev`.
-3. Create a private GitHub repository and push the first commit:
-   `gh repo create <name> --private --source=. --remote=origin --push`
+3. Create a private GitHub repository in the `fellow-vibe` org and push the
+   first commit:
+   `gh repo create fellow-vibe/<name> --private --source=. --remote=origin --push`
 4. Create the Vercel project and connect the repository so Vercel deploys
    automatically on every push:
    `vercel project add <name>`
@@ -39,11 +57,15 @@ branch names. Frame every decision as a choice between two options:
 5. Push `dev` for the first preview, then merge to `main` for the first live
    version.
 
-## Deploying changes
+## Development flow (local → preview → live)
 
-- "Deploy a preview" → commit to `dev` and push.
-- "Go live" → merge `dev` into `main` and push.
-- Always deploy a preview and share its URL before going live.
+1. **Local** — start the local dev server and open the app in a browser. Keep
+   that tab open while you make changes, so the user sees each change appear
+   directly (hot reload). Never leave them without a visible app.
+2. **Preview** — when there is something to show, push `dev`; Vercel builds a
+   preview deployment. Share its URL with the user.
+3. **Live** — ask the user whether they want to go live, and only after they
+   agree, merge `dev` into `main` and push.
 
 ## Environment variables and secrets
 
@@ -55,29 +77,23 @@ branch names. Frame every decision as a choice between two options:
 
 - `vercel ls`, `vercel inspect <url>`, `vercel logs <url>`.
 
-## Storage
-
-When the app needs to store data or files, manage it through Vercel:
-
-- **Database (default)** → MongoDB Atlas with Prisma ORM. Provision with
-  `vercel install mongodbatlas`, then use Prisma's MongoDB connector. Stick
-  with this unless the app specifically needs something MongoDB can't do.
-- **Other databases** → only when MongoDB is not a fit:
-  - Relational/SQL → Neon Postgres (`vercel install neon`) or Prisma Postgres
-    (`vercel install prisma`).
-  - Auth + realtime + storage in one → Supabase (`vercel install supabase`).
-  - Cache / key-value → Upstash Redis (`vercel install upstash`).
-- **Files and uploads** → Vercel Blob (`vercel storage create --type blob`, or
-  the `@vercel/blob` SDK).
-- Inspect connected stores with `vercel storage status` and `vercel storage
-  list`.
-
-Provisioning a database or deleting a resource asks the user for confirmation,
-because it can create or destroy data (and may affect billing).
-
 ## Rules
 
-- Only use the `gh` and `vercel` commands described here; everything else is
-  blocked, and that is intentional.
+- Use **pnpm** as the default package manager for Node projects (not npm).
+- Write all code and code comments in English.
+- Apply the **fellowork Design Guide** skill as the default style for all apps
+  — colors, typography, spacing, and components.
+- Never edit the global `AGENTS.md` (`~/.config/opencode/AGENTS.md`); you may
+  only add or edit an `AGENTS.md` inside the current project.
+- Manage GitHub and Vercel only through their dedicated CLIs (`gh` and
+  `vercel`) — never through REST APIs (`gh api`, `vercel api`, or raw `curl`).
+  The only exception is the MongoDB Atlas auto-provision call in the
+  Persistence skill.
+- If a `gh` or `vercel` command fails with a permissions or auth error, stop
+  and ask the user — do not fall back to REST API calls or try to bypass it.
+- `gh` and `vercel` are limited to the commands described here; anything else
+  with them is blocked.
+- Destructive commands (deleting files, `git reset --hard`, force-push) ask for
+  confirmation.
 - Deploy a preview before going live, and confirm with the user before touching
   production.

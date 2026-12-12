@@ -142,25 +142,48 @@ hash -r
 [ -n "$DEEPSEEK_API_KEY" ] && "$HOME/.local/bin/opencode" service set env DEEPSEEK_API_KEY "$DEEPSEEK_API_KEY"
 [ -n "$AI_GATEWAY_API_KEY" ] && "$HOME/.local/bin/opencode" service set env AI_GATEWAY_API_KEY "$AI_GATEWAY_API_KEY"
 
+# Download "URL DEST" pairs from stdin (one per line) with a progress bar.
+download_files() {
+  local total=0 i pct filled bar j url dest
+  local -a urls dests
+  while read -r url dest; do
+    [ -n "$url" ] || continue
+    urls+=("$url")
+    dests+=("$dest")
+    total=$((total + 1))
+  done
+
+  for ((i = 0; i < total; i++)); do
+    mkdir -p "$(dirname "${dests[$i]}")"
+    if ! curl -fsSL "${urls[$i]}" -o "${dests[$i]}"; then
+      echo >&2
+      echo "Download failed: ${urls[$i]}" >&2
+      exit 1
+    fi
+    pct=$(((i + 1) * 100 / total))
+    filled=$((pct / 5))
+    bar=""
+    for ((j = 0; j < 20; j++)); do
+      if [ "$j" -lt "$filled" ]; then bar="${bar}#"; else bar="${bar}."; fi
+    done
+    printf "\r[%s] %3d%% (%d/%d) %-20s" "$bar" "$pct" "$((i + 1))" "$total" "$(basename "${dests[$i]}")"
+  done
+  printf "\n"
+}
+
 # 12. Shared OpenCode config, global instructions, and skills.
-mkdir -p ~/.config/opencode
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc" -o ~/.config/opencode/opencode.json
-
-# Global instructions (applies to every project).
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/AGENTS.md" -o ~/.config/opencode/AGENTS.md
-
-# Global skills.
-mkdir -p ~/.config/opencode/skills/new-app ~/.config/opencode/skills/ship
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/new-app/SKILL.md" -o ~/.config/opencode/skills/new-app/SKILL.md
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/ship/SKILL.md" -o ~/.config/opencode/skills/ship/SKILL.md
-
-# Design guide skill + references.
-mkdir -p ~/.config/opencode/skills/fellowork-design/references
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/SKILL.md" -o ~/.config/opencode/skills/fellowork-design/SKILL.md
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/colors.md" -o ~/.config/opencode/skills/fellowork-design/references/colors.md
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/typography.md" -o ~/.config/opencode/skills/fellowork-design/references/typography.md
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/layout.md" -o ~/.config/opencode/skills/fellowork-design/references/layout.md
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/components.md" -o ~/.config/opencode/skills/fellowork-design/references/components.md
+download_files <<EOF
+https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc $HOME/.config/opencode/opencode.json
+https://raw.githubusercontent.com/fellowork/vibe/main/AGENTS.md $HOME/.config/opencode/AGENTS.md
+https://raw.githubusercontent.com/fellowork/vibe/main/skills/new-app/SKILL.md $HOME/.config/opencode/skills/new-app/SKILL.md
+https://raw.githubusercontent.com/fellowork/vibe/main/skills/ship/SKILL.md $HOME/.config/opencode/skills/ship/SKILL.md
+https://raw.githubusercontent.com/fellowork/vibe/main/skills/persistence/SKILL.md $HOME/.config/opencode/skills/persistence/SKILL.md
+https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/SKILL.md $HOME/.config/opencode/skills/fellowork-design/SKILL.md
+https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/colors.md $HOME/.config/opencode/skills/fellowork-design/references/colors.md
+https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/typography.md $HOME/.config/opencode/skills/fellowork-design/references/typography.md
+https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/layout.md $HOME/.config/opencode/skills/fellowork-design/references/layout.md
+https://raw.githubusercontent.com/fellowork/vibe/main/skills/fellowork-design/references/components.md $HOME/.config/opencode/skills/fellowork-design/references/components.md
+EOF
 
 # 13. Store your identity in Git.
 git config --global user.name "$GIT_NAME"

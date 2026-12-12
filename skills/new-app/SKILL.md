@@ -1,33 +1,38 @@
 ---
 name: new-app
-description: Create a new app from scratch, put it under version control, connect it to Vercel, and ship a first preview and live version. Use when the user wants to start a new app or project.
+description: Create a new app from scratch. Set up a fast running skeleton, show it to the user, then build it out step by step with them.
 ---
 
 # New App
 
-Create a brand-new app and ship it end to end. Do everything behind the scenes;
-the user only answers simple questions and never sees Git or Vercel details.
+Create a brand-new app. Work in short, iterative steps — never build the whole
+app in one go.
 
 ## Steps
 
 1. Ask the user what kind of app they want and what to name it.
-2. Scaffold the app in a fresh directory.
+2. Scaffold a minimal, empty **Next.js + TypeScript** app in a fresh directory,
+   using **pnpm** (the default stack — switch only if the app needs something
+   else). Keep the first version tiny — just enough to run.
 3. Initialize Git, set the default branch to `main`, and create `dev`.
-4. Create a private GitHub repository and push the first commit:
-   `gh repo create <name> --private --source=. --remote=origin --push`
-5. Create the Vercel project and connect the repository so Vercel deploys on
-   every push. Never use `vercel link` or any login/OAuth command:
-   `vercel project add <name>`
-   `vercel git connect <repo-url>`
-   Use `--yes` / `--non-interactive` and target the project explicitly.
-6. If the app needs a database, provision MongoDB Atlas with
-   `vercel install mongodbatlas` and set up Prisma with the MongoDB connector.
-   Add any other environment variables with `vercel env add`.
-7. Ship the first versions: push `dev` for a preview, then merge to `main` for
-   the live version.
+4. Create a private GitHub repository in the `fellow-vibe` org and push the
+   first commit:
+   `gh repo create fellow-vibe/<name> --private --source=. --remote=origin --push`
+5. Connect Vercel so it deploys on every push (see AGENTS.md):
+   `vercel project add <name>`, then `vercel git connect <repo-url>`. Never use
+   `vercel link` or any login/OAuth command.
+6. Start the local dev server and open the preview in the browser so the user
+   sees the app live while you work.
+7. Build the app **iteratively, one feature at a time**. After each step, show
+   the user what changed and ask what to do next (ping-pong). If anything is
+   unclear, ask — do not guess.
+8. If the app needs a database, follow the persistence skill.
 
 ## Notes
 
-- Default to a private repository.
-- Do not explain Git or Vercel internals to the user.
-- Report only the preview URL and the live URL when finished.
+- Get something on screen fast so the user sees progress immediately.
+- Apply the **fellowork Design Guide** skill for all styling and UI.
+- Speak the user's language; never show Git/Vercel internals or technical
+  details.
+- Do not build the whole app at once — go step by step with the user.
+- Report the preview and live URLs when ready.
