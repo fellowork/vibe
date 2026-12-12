@@ -35,8 +35,10 @@ understand Git, Vercel, code, or technical terms.
 ## Branch model (internal — never explain this to the user)
 
 - `main` = production. `dev` = preview.
-- Make all commits on `dev`.
-- To go live, merge `dev` into `main` and push.
+- Always work on `dev`; never commit or edit directly on `main`.
+- `main` only ever changes by merging `dev` into it.
+- Every change follows the full pipeline (local → preview → live), even after
+  the app has gone live before.
 
 ## Starting a new app
 
@@ -61,11 +63,12 @@ understand Git, Vercel, code, or technical terms.
 
 ## Development flow (local → preview → live)
 
-1. **Local** — start the local dev server and open the app in a browser. Keep
-   that tab open while you make changes, so the user sees each change appear
-   directly (hot reload). Let the user try the app out themselves — do not
-   write smoke-test or automated test scripts they cannot understand. Never
-   leave them without a visible app.
+1. **Local** — start the local dev server and open the app in a browser as soon
+   as possible: open the localhost URL in the OpenCode browser, or give the URL
+   to the user to open themselves. Keep it open while you make changes, so the
+   user sees each change appear directly (hot reload). Let the user try the app
+   out themselves — do not write smoke-test or automated test scripts they
+   cannot understand. Never leave them without a visible app.
 2. **Preview** — when there is something to show, push `dev`; Vercel builds a
    preview deployment. Share the branch-based URL (it contains the branch name,
    e.g. `…-git-dev-…`), not the random-ID URL, so the user can tell it is the
@@ -108,5 +111,7 @@ understand Git, Vercel, code, or technical terms.
   and ask the user — do not fall back to REST API calls or try to bypass it.
 - Destructive commands (deleting files, `git reset --hard`, force-push) ask for
   confirmation.
+- Every change goes local → preview → live; never edit or deploy directly to
+  production, even after a previous go-live.
 - Deploy a preview before going live, and confirm with the user before touching
   production.

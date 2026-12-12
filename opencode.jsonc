@@ -141,8 +141,23 @@
     },
     {
       "action": "shell",
+      "resource": "*vercel cache *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel login *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel logout *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
       "resource": "*git push * main *",
-      "effect": "allow"
+      "effect": "ask"
     },
     {
       "action": "shell",

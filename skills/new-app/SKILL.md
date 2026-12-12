@@ -14,9 +14,10 @@ app in one go.
 2. Scaffold a minimal, empty **Next.js + TypeScript** app in a fresh directory,
    using **pnpm** (the default stack — switch only if the app needs something
    else). Keep it tiny — just enough to run.
-3. **Immediately** start the local dev server and open the app in the browser,
-   so the user sees the running app and watches progress. Do this before any
-   Git, GitHub, or Vercel setup.
+3. **Immediately** start the local dev server and open the app in the browser
+   (open the localhost URL in the OpenCode browser, or give the URL to the user
+   to open themselves), so the user sees the running app and watches progress.
+   Do this before any Git, GitHub, or Vercel setup.
 4. Initialize Git, set the default branch to `main`, and create `dev`.
 5. Create a private GitHub repository in the `fellow-vibe` org and push the
    first commit:
