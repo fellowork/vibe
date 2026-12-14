@@ -59,11 +59,14 @@ Follow the **new-app** skill for the full step-by-step flow. The essentials:
 5. Create the Vercel project and connect it to the GitHub repo. This
    connection is what makes Vercel deploy automatically on every push
    (`dev` → preview, `main` → production):
-   `vercel project add <name>`
+   `vercel project create <name>`
    `vercel git connect https://github.com/fellow-vibe/<name>.git`
-   Use `--yes` / `--non-interactive` and target the project explicitly instead
-   of relying on `vercel link`. Confirm the connection succeeded before moving
-   on.
+   Use `vercel project create` — never the deprecated `vercel project add`,
+   which does not link the project with the correct framework type. Use `--yes`
+   / `--non-interactive` and target the project explicitly instead of relying
+   on `vercel link`. Add a `vercel.json` to the project if it needs one (e.g.
+   framework, build command, or other settings); otherwise let Vercel
+   auto-detect. Confirm the connection succeeded before moving on.
 6. Push `dev` for the first preview, then merge to `main` for the first live
    version.
 

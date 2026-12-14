@@ -25,9 +25,12 @@ app in one go.
    `gh repo create fellow-vibe/<name> --private --source=. --remote=origin --push`
 6. Create the Vercel project and connect it to the GitHub repo so deploys run
    automatically on every push (see AGENTS.md):
-   `vercel project add <name>`
+   `vercel project create <name>`
    `vercel git connect https://github.com/fellow-vibe/<name>.git`
-   Never use `vercel link` or any login/OAuth command.
+   Use `vercel project create` — never the deprecated `vercel project add`,
+   which does not link the correct framework type. Add a `vercel.json` if the
+   project needs one (framework, build command, etc.); otherwise let Vercel
+   auto-detect. Never use `vercel link` or any login/OAuth command.
 7. Build the app **iteratively, one feature at a time**. After each step, show
    the user what changed and ask what to do next (ping-pong). If anything is
    unclear, ask — do not guess.
