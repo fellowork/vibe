@@ -25,7 +25,8 @@ https://www.figma.com/design/FYi6kmqQ49lMQZcYK6BQTQ/00-kundenportal-Design-Syste
 - **Naming** — layers `snake_case`, components `kebab-case`, variants
   `Property=Value`. Layer name = class/field name in code, component name =
   name of the code component. Do not use the word "section".
-- **Language** — UI in German, informal "Du".
+- **Language** — the app UI uses the language the user writes in. When the UI
+  is German, use the informal "Du" form.
 - **Accessibility** — visible focus, WCAG AA contrast, correct ARIA:
   segmented-control = `tablist`, chip/time-slot = `radio`, disclosure = button
   with `aria-expanded`.

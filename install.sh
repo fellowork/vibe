@@ -174,6 +174,7 @@ download_files() {
 # 12. Shared OpenCode config. The instructions (AGENTS.md) and skills are
 # fetched by OpenCode directly from this repo via the `instructions` and
 # `skills` entries in the config, so they stay up to date without reinstalling.
+# The infra subagent is defined inline in the config under `agents`.
 download_files <<EOF
 https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc $HOME/.config/opencode/opencode.json
 EOF

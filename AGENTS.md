@@ -44,31 +44,23 @@ understand Git, Vercel, code, or technical terms.
 
 Follow the **new-app** skill for the full step-by-step flow. The essentials:
 
-1. Scaffold the app in a fresh directory, using **pnpm** as the package
-   manager (not npm). The default stack is **Next.js + TypeScript**, with
-   **MongoDB + Prisma** for data (best fit with Vercel) — use it unless the app
-   clearly needs something else.
+1. Start from the template. For the default stack (**Next.js + TypeScript**,
+   with **MongoDB + Prisma** for data), clone the shared template repo into a
+   fresh directory named after the app and work on top of it. Only for a
+   different stack (when the app clearly needs something else), scaffold with
+   **pnpm** instead.
 2. **Immediately** start the local dev server and open the app with the OpenCode
    browser tool — call `browser.tabs.open` with the localhost URL — so the user
    sees the running app directly. If that is not possible, give the URL to the
    user to open themselves. Do this before any Git, GitHub, or Vercel setup.
-3. Initialize Git, set the default branch to `main`, and create `dev`.
-4. Create a private GitHub repository in the `fellow-vibe` org and push the
-   first commit:
-   `gh repo create fellow-vibe/<name> --private --source=. --remote=origin --push`
-5. Create the Vercel project and connect it to the GitHub repo. This
-   connection is what makes Vercel deploy automatically on every push
-   (`dev` → preview, `main` → production):
-   `vercel project create <name>`
-   `vercel git connect https://github.com/fellow-vibe/<name>.git`
-   Use `vercel project create` — never the deprecated `vercel project add`,
-   which does not link the project with the correct framework type. Use `--yes`
-   / `--non-interactive` and target the project explicitly instead of relying
-   on `vercel link`. Add a `vercel.json` to the project if it needs one (e.g.
-   framework, build command, or other settings); otherwise let Vercel
-   auto-detect. Confirm the connection succeeded before moving on.
-6. Push `dev` for the first preview, then merge to `main` for the first live
-   version.
+3. Spawn the **infra** subagent in the background (it follows the **infra**
+   skill) to finish the git setup, create the private GitHub repo, create the
+   Vercel project, and connect them so deploys run automatically on every push
+   (`dev` → preview, `main` → production). Pass it the app name and the project
+   directory, and keep building while it runs.
+4. When the infra subagent reports back, share the preview URL; when the user
+   is ready to go live, follow the **ship** skill (merge `dev` into `main` and
+   push).
 
 ## Development flow (local → preview → live)
 

@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "new-app",
-      "version": "3",
+      "version": "4",
       "files": ["SKILL.md"]
     },
     {
@@ -16,13 +16,18 @@
       "files": ["SKILL.md"]
     },
     {
+      "name": "infra",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
       "name": "persistence",
       "version": "1",
       "files": ["SKILL.md"]
     },
     {
       "name": "fellowork-design",
-      "version": "1",
+      "version": "2",
       "files": [
         "SKILL.md",
         "references/colors.md",
