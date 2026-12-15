@@ -1,25 +1,47 @@
 # Vibe
 
-Set up your Mac for vibecoding in one command.
+Vibe turns your Mac into your own app-building workshop. It installs an AI
+helper and all the tools it needs, so you can describe an app in everyday words
+and have it built, previewed, and published for you — no coding needed.
 
-Open **Terminal** and paste this:
+## Install
+
+Open **Terminal** and paste this one line:
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/fellowork/vibe/main/install.sh)"
 ```
 
-## What it does
+Then just follow the prompts.
 
-It sets everything up for you automatically, so you don't have to install or configure anything by hand:
+## What it sets up
 
-- **Developer tools** — Git, Node.js, and pnpm.
-- **Vercel and GitHub** — the command-line tools to deploy your projects and work with GitHub from the terminal.
-- **OpenCode** — your AI coding assistant, installed and signed in with your AI models so it's ready to use right away.
-- **Your accounts** — it connects your AI and developer accounts using the code you paste in, so everything just works together.
-- **Git identity** — it sets your name and email so your commits are attributed to you.
+- **Your AI helper** — an assistant that builds apps with you.
+- **The building tools** — everything the helper needs to create, run, and
+  publish your apps.
+- **Your accounts** — connects your AI and developer accounts using the code
+  you paste, so everything works together.
 
-## Running it
+## How building an app works
 
-You'll be asked for your name and email (for Git), and to paste your connection code. Along the way it will ask you to confirm a few times — just press `y` or Enter. It might take a while, but that's it.
+- You describe what you want, and the helper shows you a working version on
+  your own computer right away.
+- When you're happy, it makes a **preview** — a private draft only you can see.
+- When you're ready, it **goes live** — the app is published to a website
+  address.
 
-> If it needs to install the Xcode Command Line Tools, that download can take a while — just let it finish.
+## Who can see your app — please read this
+
+- **A published app is public.** Anyone with the link can open it.
+- If your app has **private or sensitive information** — or is more than a
+  simple page — the helper will add a **login** (a username and password) for
+  you, the owner.
+- You can also make **shareable links**: a special private link you can send to
+  specific people, so they can open the app but no one else can.
+
+If you're ever unsure who can see your app, just ask your helper.
+
+## Tips
+
+> If it needs to install extra Apple tools on first run, that download can take
+> a while — just let it finish.

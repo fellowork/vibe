@@ -11,6 +11,11 @@
       "files": ["SKILL.md"]
     },
     {
+      "name": "access",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
       "name": "persistence",
       "version": "1",
       "files": ["SKILL.md"]

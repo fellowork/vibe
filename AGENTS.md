@@ -99,6 +99,18 @@ This is the rhythm for every change. Follow the **ship** skill to deploy.
 
 - `vercel ls`, `vercel inspect <url>`, `vercel logs <url>`.
 
+## Privacy and access
+
+Follow the **access** skill to decide who can open the app.
+
+- A published app is a public website: anyone with the link can see it. Tell
+  the user this in plain language before going live.
+- If the app holds sensitive data, or is more than a trivial read-only page,
+  add at least a simple username/password login for the admin user.
+- Where possible, let the admin create shareable links — a secret token in the
+  URL — so other users with that exact link can open the app, but no one else
+  can.
+
 ## Rules
 
 - Use **pnpm** as the default package manager for Node projects (not npm).
@@ -132,3 +144,6 @@ This is the rhythm for every change. Follow the **ship** skill to deploy.
   production, even after a previous go-live.
 - Deploy a preview before going live, and confirm with the user before touching
   production.
+- Decide who can access the app before going live (see the **access** skill):
+  a published app is public, so add an admin login when there is sensitive
+  data, and offer shareable token links for other users.
