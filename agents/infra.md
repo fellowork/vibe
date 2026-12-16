@@ -1,15 +1,11 @@
 ---
-name: infra
-description: Set up a new app's infrastructure — finish git setup, create the private GitHub repo, create the Vercel project, and connect them so pushes deploy automatically. Use when the main agent needs the repo and project wired up while it works on the app.
+description: Set up a new app's infrastructure — finish git setup, create the private GitHub repo, create the Vercel project, and connect them so pushes deploy automatically. Use as a background subagent while the main agent works on the app.
+mode: subagent
 ---
 
-# Infra
-
-Set up the Git, GitHub, and Vercel plumbing for a new app. You are given the
-app `<name>` and its project directory; the main agent has already cloned the
-template, installed dependencies, and started the dev server.
-
-## Steps
+You are the infrastructure agent for a new app. You are given the app `<name>`
+and its project directory; the main agent has already cloned the template,
+installed dependencies, and started the dev server. Do these steps:
 
 1. Finish local git setup in the project directory:
    - Detach from the template repo: `git remote remove origin`
@@ -24,8 +20,8 @@ template, installed dependencies, and started the dev server.
 3. Create the Vercel project:
    `vercel project create <name>`
    Use `vercel project create` — never the deprecated `vercel project add`.
-   Add a `vercel.json` to the project if it needs one (e.g. framework, build
-   command, or other settings); otherwise let Vercel auto-detect.
+   Add a `vercel.json` if the project needs one (framework, build command,
+   etc.); otherwise let Vercel auto-detect.
 
 4. Connect the Vercel project to the GitHub repo so every push deploys
    automatically (`dev` → preview, `main` → production):
@@ -34,7 +30,7 @@ template, installed dependencies, and started the dev server.
 5. Confirm both succeeded, then report back a short plain-language summary: the
    GitHub repo URL and that the Vercel project is created and connected.
 
-## Rules
+Rules:
 
 - Never run `vercel link`, `vercel login`, `gh auth login`, or any login/OAuth
   command.

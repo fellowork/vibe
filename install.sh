@@ -171,12 +171,13 @@ download_files() {
   printf "\n"
 }
 
-# 12. Shared OpenCode config. The instructions (AGENTS.md) and skills are
-# fetched by OpenCode directly from this repo via the `instructions` and
-# `skills` entries in the config, so they stay up to date without reinstalling.
-# The infra subagent is defined inline in the config under `agents`.
+# 12. Shared OpenCode config, agents, and commands. The instructions (AGENTS.md)
+# and skills are fetched by OpenCode directly from this repo via the `instructions`
+# and `skills` entries in the config, so they stay up to date without reinstalling.
 download_files <<EOF
 https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc $HOME/.config/opencode/opencode.json
+https://raw.githubusercontent.com/fellowork/vibe/main/agents/infra.md $HOME/.config/opencode/agents/infra.md
+https://raw.githubusercontent.com/fellowork/vibe/main/commands/sync.md $HOME/.config/opencode/commands/sync.md
 EOF
 
 # 13. Store your identity in Git.

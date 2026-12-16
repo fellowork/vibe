@@ -11,13 +11,6 @@
   "skills": [
     "https://raw.githubusercontent.com/fellowork/vibe/main/skills/"
   ],
-  "agents": {
-    "infra": {
-      "description": "Set up a new app's infrastructure — finish git setup, create the private GitHub repo, create the Vercel project, and connect them so pushes deploy automatically. Use as a background subagent while the main agent works on the app.",
-      "mode": "subagent",
-      "system": "You are the infrastructure agent for a new app. Follow the **infra** skill to set up the GitHub repo and Vercel project and connect them, then report back a short plain-language summary."
-    }
-  },
   "policies": [
     {
       "action": "provider.use",
