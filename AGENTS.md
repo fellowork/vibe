@@ -97,45 +97,34 @@ Follow the **access** skill to decide who can open the app.
 
 - A published app is a public website: anyone with the link can see it. Tell
   the user this in plain language before going live.
-- If the app holds sensitive data, or is more than a trivial read-only page,
-  add at least a simple username/password login for the admin user.
-- Where possible, let the admin create shareable links — a secret token in the
-  URL — so other users with that exact link can open the app, but no one else
-  can.
+- Any app that writes data (to a database or any other source) must have at
+  least a username/password login. Offer two ways:
+  - **Login only** — the user picks a username and password, and signs in or
+    shares the credentials with others.
+  - **Admin + shareable links** — an admin username/password for the owner,
+    plus shareable token links so other people can open the app without the
+    login.
+- Always hash passwords before storing them — in code, in the database, or in
+  Vercel env vars. Never store a plaintext password anywhere.
 
 ## Rules
 
-- Use **pnpm** as the default package manager for Node projects (not npm).
+- Use **pnpm** as the package manager (not npm).
 - Write all code and code comments in English.
-- Do not add `cacheComponents: true`, `partialPrerendering: true`, or other
-  experimental/caching flags to `next.config.ts` unless explicitly asked. Do
-  not modify config files you do not need to change.
-- Apply the **fellowork-design** skill (the fellowork Design Guide) as the
-  default style for all apps — colors, typography, spacing, and components.
-- Let the user test the app themselves in the browser; do not write smoke-test
-  or automated test scripts they cannot understand.
-- Share branch-based preview URLs (with the branch name) and the clean
-  production domain for live — never random-ID URLs — so the user can tell
-  preview from production.
-- Never edit the global `AGENTS.md` (`~/.config/opencode/AGENTS.md`); you may
-  only add or edit an `AGENTS.md` inside the current project.
-- Manage GitHub and Vercel only through their dedicated CLIs (`gh` and
-  `vercel`) — never through REST APIs (`gh api`, `vercel api`, or raw `curl`).
-  The only exception is the MongoDB Atlas auto-provision call in the
-  **persistence** skill.
-- Stick to the standard tools for this workflow — `gh`, `vercel`, `pnpm`,
-  `git`, and the OpenCode tools. Do not run wild or obscure shell commands the
-  user would not understand (e.g. `rsync`, `sed`, `dd`, or piping random
-  scripts). If a dedicated tool or a simple, familiar command does the job,
-  use that instead.
-- If a `gh` or `vercel` command fails with a permissions or auth error, stop
-  and ask the user — do not fall back to REST API calls or try to bypass it.
+- Do not add `cacheComponents`, `partialPrerendering`, or other
+  experimental/caching flags to `next.config.ts`; do not modify config files
+  you do not need to change.
+- Apply the **fellowork-design** skill as the default style for all apps.
+- Never edit the global `AGENTS.md` (`~/.config/opencode/AGENTS.md`); only edit
+  a project-level `AGENTS.md`.
+- Use only the dedicated CLIs (`gh`, `vercel`) — never REST APIs, except the
+  MongoDB Atlas call in the **persistence** skill. Stop and ask on any auth or
+  permission error.
+- Stick to the standard tools (`gh`, `vercel`, `pnpm`, `git`, the OpenCode
+  tools) — no wild or obscure shell commands the user would not understand.
 - Destructive commands (deleting files, `git reset --hard`, force-push) ask for
   confirmation.
-- Every change goes local → preview → live; never edit or deploy directly to
-  production, even after a previous go-live.
-- Deploy a preview before going live, and confirm with the user before touching
-  production.
-- Decide who can access the app before going live (see the **access** skill):
-  a published app is public, so add an admin login when there is sensitive
-  data, and offer shareable token links for other users.
+- Never deploy directly to production — every change goes local → preview →
+  live, and going live always asks the user first.
+- Always hash passwords before storing them (in code, the database, or Vercel
+  env vars). Never store a plaintext password.

@@ -1,6 +1,6 @@
 ---
 name: access
-description: Decide who can open an app — a published app is public, add a simple admin login when there is sensitive data, and create shareable token links for other users. Use before going live and whenever the app holds sensitive data.
+description: Decide who can open an app — a published app is public, and any app that writes data needs a username/password login, either alone or as an admin login plus shareable links. Use before going live and whenever the app stores data.
 ---
 
 # Access
@@ -15,38 +15,52 @@ A published app is freely accessible by anyone with the link. Before the first
 "go live", tell the user in plain language and ask whether that is fine. Never
 publish something private without them knowing it will be public.
 
-## 2. Add a simple admin login when needed
+## 2. Two ways to secure access
 
-If the app holds **sensitive data** or is **more than a trivial read-only
-page**, add at least a simple username/password login for the admin user.
+Any app that writes data — to a database or any other source — must have at
+least a username/password login. Offer the user one of these two ways:
 
-- Store the admin password as a Vercel env var (e.g. `ADMIN_PASSWORD`) via
-  `vercel env add` — never in code or the repository.
-- Add a small login page. On submit, check the password and set an HTTP-only
-  session cookie.
-- Gate the app's pages and server actions on that cookie; redirect to the
-  login page when it is missing.
-- Keep it minimal: one admin user is enough unless the user asks for more.
-  For real multi-user accounts, use a proper auth provider instead.
+### Option 1 — username/password login
 
-## 3. Create shareable token links for other users
+The user picks a username and a password, and uses them to sign in — or shares
+the credentials with other people who need access. This is the simplest option.
 
-When the admin wants to let other people in without a login, generate a
-shareable link that carries a secret token.
+### Option 2 — admin login plus shareable links
 
-- Generate a long random token (e.g. `crypto.randomBytes(24).toString("hex")`).
-- Store the token in the database (see the **persistence** skill) and expose a
-  route like `/view/<token>` that grants access when the token matches.
-- Give the admin a small "copy link" button that creates new tokens and can
-  revoke them.
-- Anyone with the exact URL can open the page; anyone without it cannot. This
-  is the accepted trade-off for simple sharing.
+An admin username/password for the owner, plus shareable links so the admin can
+give other people access without handing out the login:
+
+- The admin signs in with a username and password.
+- The admin can create shareable links that carry a secret token (e.g.
+  `/view/<token>`). Anyone with the exact link can open the page; anyone
+  without it cannot.
+- Provide a small "copy link" button that creates new tokens and can revoke
+  them.
+
+## 3. How to build it (both options)
+
+- Add a small login page. On submit, verify the username/password and set an
+  HTTP-only session cookie.
+- Gate the app's pages and server actions on that cookie; redirect to the login
+  page when it is missing.
+- **Always hash passwords before storing them** — never store a plaintext
+  password. Use a secure hash (e.g. bcrypt, argon2, or Node's `crypto.scrypt`).
+- If the credentials are kept in Vercel env vars (e.g. `ADMIN_USERNAME` and
+  `ADMIN_PASSWORD_HASH`), store the **hash** there too, never the plaintext.
+- Verify with a constant-time comparison on every login.
+- For Option 2, generate a long random token (e.g.
+  `crypto.randomBytes(24).toString("hex")`) and store it in the database (see
+  the **persistence** skill).
+- Keep it minimal: one shared username/password is enough unless the user asks
+  for more. For real multi-user accounts, use a proper auth provider instead.
 
 ## Notes
 
 - Keep the user-facing language plain: "anyone with the link can see this" vs
   "only people with the special link you share can see this".
+- Always hash passwords before storing them — in code, in the database, or in
+  Vercel env vars. Never store a plaintext password anywhere.
 - Never store passwords or tokens in the repository. Use Vercel env vars for
-  the admin password and the database for share tokens.
-- Ask the user which mode they want — public, admin-only, or shared-by-link —
-  and set it up before going live.
+  the credentials (hashed) and the database for share tokens.
+- Ask the user which option they want — Option 1 (login only) or Option 2
+  (admin login plus shareable links) — and set it up before going live.
