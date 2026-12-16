@@ -1,47 +1,62 @@
 # Vibe
 
-Vibe turns your Mac into your own app-building workshop. It installs an AI
-helper and all the tools it needs, so you can describe an app in everyday words
-and have it built, previewed, and published for you — no coding needed.
+Vibe macht aus eurem Mac eure eigene App-Werkstatt. Es installiert einen
+KI-Helfer und alle Werkzeuge, die er braucht. So beschreibt ihr eine App mit
+normalen Worten — und sie wird für euch gebaut, gezeigt und veröffentlicht.
+Ganz ohne Programmieren.
 
-## Install
+## Installieren
 
-Open **Terminal** and paste this one line:
+Öffnet das **Terminal** und fügt diese eine Zeile ein:
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/fellowork/vibe/main/install.sh)"
 ```
 
-Then just follow the prompts.
+Danach beantwortet ihr einfach die Fragen.
 
-## What it sets up
+## Was ihr eingeben müsst
 
-- **Your AI helper** — an assistant that builds apps with you.
-- **The building tools** — everything the helper needs to create, run, and
-  publish your apps.
-- **Your accounts** — connects your AI and developer accounts using the code
-  you paste, so everything works together.
+Bei der Einrichtung werdet ihr nach drei Dingen gefragt:
 
-## How building an app works
+1. **Euren Namen**
+2. **Eure E-Mail-Adresse**
+3. **Den Vibe-Token** — ein Zugangscode, der alles verbindet.
 
-- You describe what you want, and the helper shows you a working version on
-  your own computer right away.
-- When you're happy, it makes a **preview** — a private draft only you can see.
-- When you're ready, it **goes live** — the app is published to a website
-  address.
+Meldet euch bei dem Entwickler-Team, da bekommt ihr den Token für das initiale
+Setup.
 
-## Who can see your app — please read this
+## Was installiert wird
 
-- **A published app is public.** Anyone with the link can open it.
-- If your app has **private or sensitive information** — or is more than a
-  simple page — the helper will add a **login** (a username and password) for
-  you, the owner.
-- You can also make **shareable links**: a special private link you can send to
-  specific people, so they can open the app but no one else can.
+- **Euer KI-Helfer** — ein Assistent, der mit euch Apps baut.
+- **Die Bauwerkzeuge** — alles, was der Helfer braucht, um eure Apps zu
+  erstellen, auszuführen und zu veröffentlichen.
+- **Eure Konten** — verbindet eure KI- und Entwickler-Konten über den Code,
+  den ihr einfügt, sodass alles zusammenarbeitet.
 
-If you're ever unsure who can see your app, just ask your helper.
+## So entsteht eine App
 
-## Tips
+- Ihr beschreibt, was ihr wollt, und der Helfer zeigt euch sofort eine
+  funktionierende Version auf eurem eigenen Computer.
+- Wenn ihr zufrieden seid, macht er eine **Vorschau** — einen privaten Entwurf,
+  den nur ihr seht.
+- Wenn ihr bereit seid, geht die App **live** — sie wird auf einer Webadresse
+  veröffentlicht.
 
-> If it needs to install extra Apple tools on first run, that download can take
-> a while — just let it finish.
+## Wer eure App sehen kann — bitte lesen
+
+- **Eine veröffentlichte App ist öffentlich.** Jeder mit dem Link kann sie
+  öffnen.
+- Hat eure App **private oder sensible Informationen** — oder ist sie mehr als
+  eine einfache Seite — fügt der Helfer einen **Login** (Benutzername und
+  Passwort) für euch hinzu.
+- Ihr könnt auch **teilbare Links** erstellen: einen besonderen privaten Link,
+  den ihr an bestimmte Personen schickt, damit nur sie die App öffnen können.
+
+Wenn ihr euch je unsicher seid, wer eure App sehen kann, fragt einfach euren
+Helfer.
+
+## Hinweis
+
+> Wenn beim ersten Mal zusätzliche Apple-Werkzeuge installiert werden, kann der
+> Download eine Weile dauern — lasst ihn einfach fertig laufen.
