@@ -293,6 +293,18 @@
       "miro": {
         "type": "remote",
         "url": "https://mcp.miro.com"
+      },
+      "brevo-docs": {
+        "type": "remote",
+        "url": "https://developers.brevo.com/_mcp/server"
+      },
+      "brevo": {
+        "type": "remote",
+        "url": "https://mcp.brevo.com/v1/brevo/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:BREVO_MCP_KEY}"
+        }
       }
     }
   }
