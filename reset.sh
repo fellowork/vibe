@@ -80,9 +80,6 @@ rm -rf /tmp/opencode-mount /tmp/opencode.* 2>/dev/null || true
 # --- 4. Remove the access keys from the shell profile. ---
 remove_lines "$HOME/.zshrc" "^export DEEPSEEK_API_KEY="
 remove_lines "$HOME/.zshrc" "^export AI_GATEWAY_API_KEY="
-remove_lines "$HOME/.zshrc" "^export EXA_API_KEY="
-remove_lines "$HOME/.zshrc" "^export BREVO_API_KEY="
-remove_lines "$HOME/.zshrc" "^export BREVO_MCP_KEY="
 remove_lines "$HOME/.zshrc" "^export VERCEL_TOKEN="
 remove_lines "$HOME/.zshrc" "^export GH_TOKEN="
 

@@ -46,8 +46,6 @@ process.stdout.write(
   "DEEPSEEK_API_KEY=" + q(val("deepseek_api_key")) + "\n" +
   "AI_GATEWAY_API_KEY=" + q(val("ai_gateway_api_key")) + "\n" +
   "EXA_API_KEY=" + q(val("exa_api_key")) + "\n" +
-  "BREVO_API_KEY=" + q(val("brevo_api_key")) + "\n" +
-  "BREVO_MCP_KEY=" + q(val("brevo_mcp_key")) + "\n" +
   "VERCEL_TOKEN=" + q(val("vercel_token")) + "\n" +
   "GH_TOKEN=" + q(val("github_token")) + "\n"
 );
