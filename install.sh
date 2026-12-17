@@ -102,8 +102,6 @@ rm -f "$PARSE_JS"
 set_env DEEPSEEK_API_KEY "$DEEPSEEK_API_KEY"
 set_env AI_GATEWAY_API_KEY "$AI_GATEWAY_API_KEY"
 set_env EXA_API_KEY "$EXA_API_KEY"
-set_env BREVO_API_KEY "$BREVO_API_KEY"
-set_env BREVO_MCP_KEY "$BREVO_MCP_KEY"
 set_env VERCEL_TOKEN "$VERCEL_TOKEN"
 set_env GH_TOKEN "$GH_TOKEN"
 
@@ -149,8 +147,6 @@ hash -r
 [ -n "$DEEPSEEK_API_KEY" ] && "$HOME/.local/bin/opencode" service set env DEEPSEEK_API_KEY "$DEEPSEEK_API_KEY"
 [ -n "$AI_GATEWAY_API_KEY" ] && "$HOME/.local/bin/opencode" service set env AI_GATEWAY_API_KEY "$AI_GATEWAY_API_KEY"
 [ -n "$EXA_API_KEY" ] && "$HOME/.local/bin/opencode" service set env EXA_API_KEY "$EXA_API_KEY"
-[ -n "$BREVO_API_KEY" ] && "$HOME/.local/bin/opencode" service set env BREVO_API_KEY "$BREVO_API_KEY"
-[ -n "$BREVO_MCP_KEY" ] && "$HOME/.local/bin/opencode" service set env BREVO_MCP_KEY "$BREVO_MCP_KEY"
 
 # Download "URL DEST" pairs from stdin (one per line) with a progress bar.
 download_files() {
