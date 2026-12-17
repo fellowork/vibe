@@ -19,9 +19,14 @@ before. Never skip straight to production.
    contains the branch name, e.g. `…-git-dev-…`), not the random-ID URL.
 3. **Go live** — only after the user approves the preview, ask again to confirm
    they want to go live. Explain in plain language that you are about to
-   publish to the live site, then merge `dev` into `main` and push. Share the
-   production URL (the clean project domain, e.g. `my-app.vercel.app`) when it
-   finishes.
+   publish to the live site. Before merging:
+   - Run the **security-checker** agent. It reuses a recent report when nothing
+     changed and otherwise checks the app against the security rules.
+   - If it reports **not deployable**, stop and tell the user what must be
+     fixed before going live.
+   - If it reports **deployable**, merge `dev` into `main` and push. Share the
+     production URL (the clean project domain, e.g. `my-app.vercel.app`) when it
+     finishes.
 
 ## Rules
 
@@ -29,5 +34,7 @@ before. Never skip straight to production.
 - Always go local → preview → live; never deploy straight to production, even
   after a previous go-live.
 - Do not go live until the user approves the preview and confirms going live.
+- Always run the **security-checker** agent before going live; never go live on
+  a "not deployable" verdict.
 - Pushing to `main` always asks the user — no silent production deploys.
 - Never force-push or rewrite history on `main`.

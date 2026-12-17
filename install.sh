@@ -184,6 +184,7 @@ download_files() {
 download_files <<EOF
 https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc $HOME/.config/opencode/opencode.json
 https://raw.githubusercontent.com/fellowork/vibe/main/agents/infrastructure-setup-agent.md $HOME/.config/opencode/agents/infrastructure-setup-agent.md
+https://raw.githubusercontent.com/fellowork/vibe/main/agents/security-checker.md $HOME/.config/opencode/agents/security-checker.md
 https://raw.githubusercontent.com/fellowork/vibe/main/commands/sync.md $HOME/.config/opencode/commands/sync.md
 EOF
 

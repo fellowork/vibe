@@ -78,8 +78,10 @@ This is the rhythm for every change. Follow the **ship** skill to deploy.
    e.g. `…-git-dev-…`), not the random-ID URL, so the user can tell it is the
    preview.
 3. **Live** — ask the user whether they want to go live, and only after they
-   agree, merge `dev` into `main` and push. Share the production URL (the clean
-   project domain, e.g. `my-app.vercel.app`), so it is clearly the live site.
+   agree, run the **security-checker** agent, then merge `dev` into `main` and
+   push. Never go live on a "not deployable" verdict — fix the findings first.
+   Share the production URL (the clean project domain, e.g. `my-app.vercel.app`),
+   so it is clearly the live site.
 
 ## Environment variables and secrets
 
@@ -126,5 +128,7 @@ Follow the **access** skill to decide who can open the app.
   confirmation.
 - Never deploy directly to production — every change goes local → preview →
   live, and going live always asks the user first.
+- Always run the **security-checker** agent before going live; never go live on
+  a "not deployable" verdict.
 - Always hash passwords before storing them (in code, the database, or Vercel
   env vars). Never store a plaintext password.

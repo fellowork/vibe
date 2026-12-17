@@ -39,6 +39,8 @@ give other people access without handing out the login:
 
 ## 3. How to build it (both options)
 
+- For the minimum username/password login, follow the **login** skill step by
+  step; the points below are the essentials.
 - Add a small login page. On submit, verify the username/password and set an
   HTTP-only session cookie.
 - Gate the app's pages and server actions on that cookie; redirect to the login

@@ -26,6 +26,11 @@
       "files": ["SKILL.md"]
     },
     {
+      "name": "login",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
       "name": "fellowork-design",
       "version": "2",
       "files": [
