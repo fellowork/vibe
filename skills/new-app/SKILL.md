@@ -31,7 +31,12 @@ app in one go.
    the user what changed and ask what to do next (ping-pong). If anything is
    unclear, ask — do not guess.
 6. If the app needs a database, follow the **persistence** skill.
-7. When the `infra` subagent reports back (repo created, Vercel connected),
+7. If the app needs AI (chat, text generation, etc.), the `infra` subagent has
+   already stored an AI Gateway key for it. Before running AI code locally,
+   pull the key with `vercel env pull .env.local --yes --project <name>`, then
+   write AI features using `AI_GATEWAY_API_KEY` and `provider/model` strings —
+   see the **ai-gateway-key** skill. Do not create a second key.
+8. When the `infra` subagent reports back (repo created, Vercel connected),
    report the preview and live URLs when ready.
 
 ## Notes

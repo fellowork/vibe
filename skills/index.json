@@ -21,6 +21,11 @@
       "files": ["SKILL.md"]
     },
     {
+      "name": "ai-gateway-key",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
       "name": "fellowork-design",
       "version": "2",
       "files": [

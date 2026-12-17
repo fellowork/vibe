@@ -76,6 +76,41 @@
     },
     {
       "action": "shell",
+      "resource": "*vercel ai-gateway api-keys create *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel ai-gateway api-keys list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel ai-gateway api-keys inspect *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel ai-gateway api-keys revoke *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel env add *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel env pull *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*vercel env ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
       "resource": "*vercel project add *",
       "effect": "deny"
     },
