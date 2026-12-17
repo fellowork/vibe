@@ -74,3 +74,15 @@ Das entfernt OpenCode samt allen gespeicherten Gesprächen und Einstellungen,
 alle vorhandenen Node.js- und pnpm-Versionen, die Entwickler-Werkzeuge, eure
 Zugangsschlüssel und euren hinterlegten Namen. Es fragt zur Sicherheit noch
 einmal nach, bevor es etwas löscht — bestätigt die Frage mit `yes`.
+
+## Für Entwickler
+
+Zum Testen unveröffentlichter Änderungen kann das Skript auch vom `dev`-Zweig
+geholt werden:
+
+```sh
+BRANCH=dev /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/fellowork/vibe/dev/install.sh)"
+```
+
+Das lädt dann Konfiguration, Agenten, Anweisungen und Skills ebenfalls vom
+`dev`-Zweig. Endnutzer nutzen weiterhin die normale Zeile oben (von `main`).
