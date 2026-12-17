@@ -60,3 +60,17 @@ Helfer.
 
 > Wenn beim ersten Mal zusätzliche Apple-Werkzeuge installiert werden, kann der
 > Download eine Weile dauern — lasst ihn einfach fertig laufen.
+
+## Alles entfernen
+
+Wenn ihr Vibe komplett vom Mac entfernen wollt, öffnet das **Terminal** und fügt
+diese eine Zeile ein:
+
+```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/fellowork/vibe/main/reset.sh)"
+```
+
+Das entfernt OpenCode samt allen gespeicherten Gesprächen und Einstellungen,
+alle vorhandenen Node.js- und pnpm-Versionen, die Entwickler-Werkzeuge, eure
+Zugangsschlüssel und euren hinterlegten Namen. Es fragt zur Sicherheit noch
+einmal nach, bevor es etwas löscht — bestätigt die Frage mit `yes`.
