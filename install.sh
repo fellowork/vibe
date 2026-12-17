@@ -93,9 +93,11 @@ else
 fi
 
 # 8. Environment variables from the connection string.
-curl -fsSL "https://raw.githubusercontent.com/fellowork/vibe/main/parse-connection.js" -o /tmp/parse-connection.js
-PARSE_OUTPUT="$(CONNECTION_STRING="$CONNECTION_STRING" node /tmp/parse-connection.js)" || { echo "Failed to parse the connection string." >&2; exit 1; }
+PARSE_JS="$(mktemp /tmp/parse-connection.XXXXXX)"
+curl -fsSL --retry 3 --retry-all-errors "https://raw.githubusercontent.com/fellowork/vibe/main/parse-connection.js" -o "$PARSE_JS"
+PARSE_OUTPUT="$(CONNECTION_STRING="$CONNECTION_STRING" node "$PARSE_JS")" || { echo "Failed to parse the connection string." >&2; exit 1; }
 eval "$PARSE_OUTPUT"
+rm -f "$PARSE_JS"
 
 set_env DEEPSEEK_API_KEY "$DEEPSEEK_API_KEY"
 set_env AI_GATEWAY_API_KEY "$AI_GATEWAY_API_KEY"
@@ -107,10 +109,11 @@ if [ -d "/Applications/OpenCode.app" ]; then
   echo "OpenCode is already installed."
 else
   echo "Downloading OpenCode…"
-  DMG="/tmp/opencode-desktop.dmg"
-  MOUNT="/tmp/opencode-mount"
+  TMP_DIR="$(mktemp -d /tmp/opencode.XXXXXX)"
+  DMG="$TMP_DIR/opencode-desktop.dmg"
+  MOUNT="$TMP_DIR/opencode-mount"
 
-  curl -L --progress-bar -o "$DMG" "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg"
+  curl -L --progress-bar --retry 3 --retry-all-errors -o "$DMG" "https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg"
 
   hdiutil attach "$DMG" -nobrowse -quiet -mountpoint "$MOUNT"
   APP="$(find "$MOUNT" -name "*.app" -print -quit)"
@@ -118,6 +121,7 @@ else
   hdiutil detach "$MOUNT" -quiet
   rm -f "$DMG"
   rmdir "$MOUNT" 2>/dev/null || true
+  rmdir "$TMP_DIR" 2>/dev/null || true
   INSTALLED+=(OpenCode)
 fi
 
@@ -155,9 +159,10 @@ download_files() {
 
   for ((i = 0; i < total; i++)); do
     mkdir -p "$(dirname "${dests[$i]}")"
-    if ! curl -fsSL "${urls[$i]}" -o "${dests[$i]}"; then
+    if ! curl -fsSL --retry 3 --retry-all-errors "${urls[$i]}" -o "${dests[$i]}"; then
       echo >&2
       echo "Download failed: ${urls[$i]}" >&2
+      echo "Check your internet connection and free disk space, then try again." >&2
       exit 1
     fi
     pct=$(((i + 1) * 100 / total))
