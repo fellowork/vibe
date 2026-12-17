@@ -3,10 +3,16 @@
 # install.sh — installs Homebrew + Git + Node.js + pnpm + Vercel CLI + GitHub CLI + OpenCode,
 # and sets up your Git identity and environment variables.
 #
-# Usage:
+# Usage (production):
 #   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/fellowork/vibe/main/install.sh)"
+#
+# Developers testing unreleased changes can run from the dev branch instead:
+#   BRANCH=dev /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/fellowork/vibe/dev/install.sh)"
 
 set -eu
+
+# Which branch to fetch shared files from. Defaults to main (production).
+BRANCH="${BRANCH:-main}"
 
 INSTALLED=()
 
@@ -94,7 +100,7 @@ fi
 
 # 8. Environment variables from the connection string.
 PARSE_JS="$(mktemp /tmp/parse-connection.XXXXXX)"
-curl -fsSL --retry 3 --retry-all-errors "https://raw.githubusercontent.com/fellowork/vibe/main/parse-connection.js" -o "$PARSE_JS"
+curl -fsSL --retry 3 --retry-all-errors "https://raw.githubusercontent.com/fellowork/vibe/$BRANCH/parse-connection.js" -o "$PARSE_JS"
 PARSE_OUTPUT="$(CONNECTION_STRING="$CONNECTION_STRING" node "$PARSE_JS")" || { echo "Failed to parse the connection string." >&2; exit 1; }
 eval "$PARSE_OUTPUT"
 rm -f "$PARSE_JS"
@@ -186,10 +192,10 @@ download_files() {
 # and skills are fetched by OpenCode directly from this repo via the `instructions`
 # and `skills` entries in the config, so they stay up to date without reinstalling.
 download_files <<EOF
-https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc $HOME/.config/opencode/opencode.json
-https://raw.githubusercontent.com/fellowork/vibe/main/agents/infrastructure-setup-agent.md $HOME/.config/opencode/agents/infrastructure-setup-agent.md
-https://raw.githubusercontent.com/fellowork/vibe/main/agents/security-checker.md $HOME/.config/opencode/agents/security-checker.md
-https://raw.githubusercontent.com/fellowork/vibe/main/commands/sync.md $HOME/.config/opencode/commands/sync.md
+https://raw.githubusercontent.com/fellowork/vibe/$BRANCH/opencode.jsonc $HOME/.config/opencode/opencode.json
+https://raw.githubusercontent.com/fellowork/vibe/$BRANCH/agents/infrastructure-setup-agent.md $HOME/.config/opencode/agents/infrastructure-setup-agent.md
+https://raw.githubusercontent.com/fellowork/vibe/$BRANCH/agents/security-checker.md $HOME/.config/opencode/agents/security-checker.md
+https://raw.githubusercontent.com/fellowork/vibe/$BRANCH/commands/sync.md $HOME/.config/opencode/commands/sync.md
 EOF
 
 # Remove the old agent name if a previous install left it behind.
@@ -200,11 +206,24 @@ if [ -z "${EXA_API_KEY:-}" ]; then
   sed -i '' 's/"provider": "exa"/"provider": "random"/' "$HOME/.config/opencode/opencode.json"
 fi
 
+# 12c. For a developer install from a branch other than main, point the shared
+# instructions and skills in the downloaded config at the same branch.
+if [ "$BRANCH" != "main" ]; then
+  sed -i '' "s|fellowork/vibe/main|fellowork/vibe/$BRANCH|g" "$HOME/.config/opencode/opencode.json"
+fi
+
 # 13. Store your identity in Git.
 git config --global user.name "$GIT_NAME"
 git config --global user.email "$GIT_EMAIL"
 
-# 14. Summary.
+# 14. Restart the OpenCode background service so it starts cleanly with the
+# fresh config and keys — after a reset+reinstall this makes the app connect
+# automatically instead of asking for a manual reconnect.
+if [ -x "$HOME/.local/bin/opencode" ] || [ -L "$HOME/.local/bin/opencode" ]; then
+  "$HOME/.local/bin/opencode" service restart >/dev/null 2>&1 || true
+fi
+
+# 15. Summary.
 echo
 if [ "${#INSTALLED[@]}" -gt 0 ]; then
   echo "Installed: ${INSTALLED[*]}"
