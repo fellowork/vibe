@@ -302,6 +302,7 @@
         "type": "remote",
         "url": "https://mcp.brevo.com/v1/brevo/mcp",
         "oauth": false,
+        "disabled": true,
         "headers": {
           "Authorization": "Bearer {env:BREVO_MCP_KEY}"
         }
