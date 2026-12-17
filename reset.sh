@@ -71,6 +71,12 @@ rm -f "$HOME/Library/Preferences/ai.opencode.desktop.plist" 2>/dev/null || true
 # macOS protects the "recent items" list (com.apple.sharedfilelist) and clears
 # it on its own once the app is gone, so we leave it alone.
 
+# The installer also drops temp files in /tmp. Remove them too so a reinstall
+# starts fully clean, and so a second user on this Mac is not blocked by a
+# file left behind by the first.
+rm -f /tmp/parse-connection.* /tmp/opencode-desktop.dmg 2>/dev/null || true
+rm -rf /tmp/opencode-mount /tmp/opencode.* 2>/dev/null || true
+
 # --- 4. Remove the access keys from the shell profile. ---
 remove_lines "$HOME/.zshrc" "^export DEEPSEEK_API_KEY="
 remove_lines "$HOME/.zshrc" "^export AI_GATEWAY_API_KEY="
