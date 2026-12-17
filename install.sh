@@ -101,6 +101,7 @@ rm -f "$PARSE_JS"
 
 set_env DEEPSEEK_API_KEY "$DEEPSEEK_API_KEY"
 set_env AI_GATEWAY_API_KEY "$AI_GATEWAY_API_KEY"
+set_env EXA_API_KEY "$EXA_API_KEY"
 set_env VERCEL_TOKEN "$VERCEL_TOKEN"
 set_env GH_TOKEN "$GH_TOKEN"
 
@@ -145,6 +146,7 @@ hash -r
 # own managed environment, which it reads regardless of how it was started.
 [ -n "$DEEPSEEK_API_KEY" ] && "$HOME/.local/bin/opencode" service set env DEEPSEEK_API_KEY "$DEEPSEEK_API_KEY"
 [ -n "$AI_GATEWAY_API_KEY" ] && "$HOME/.local/bin/opencode" service set env AI_GATEWAY_API_KEY "$AI_GATEWAY_API_KEY"
+[ -n "$EXA_API_KEY" ] && "$HOME/.local/bin/opencode" service set env EXA_API_KEY "$EXA_API_KEY"
 
 # Download "URL DEST" pairs from stdin (one per line) with a progress bar.
 download_files() {
@@ -184,6 +186,11 @@ https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc $HOME/.conf
 https://raw.githubusercontent.com/fellowork/vibe/main/agents/infra.md $HOME/.config/opencode/agents/infra.md
 https://raw.githubusercontent.com/fellowork/vibe/main/commands/sync.md $HOME/.config/opencode/commands/sync.md
 EOF
+
+# 12b. Fall back to a random web search provider when no Exa key was provided.
+if [ -z "${EXA_API_KEY:-}" ]; then
+  sed -i '' 's/"provider": "exa"/"provider": "random"/' "$HOME/.config/opencode/opencode.json"
+fi
 
 # 13. Store your identity in Git.
 git config --global user.name "$GIT_NAME"

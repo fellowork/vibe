@@ -11,6 +11,9 @@
   "skills": [
     "https://raw.githubusercontent.com/fellowork/vibe/main/skills/"
   ],
+  "websearch": {
+    "provider": "exa"
+  },
   "policies": [
     {
       "action": "provider.use",
@@ -282,6 +285,14 @@
       "Figma": {
         "type": "remote",
         "url": "https://mcp.figma.com/mcp"
+      },
+      "webflow": {
+        "type": "remote",
+        "url": "https://mcp.webflow.com/mcp"
+      },
+      "miro": {
+        "type": "remote",
+        "url": "https://mcp.miro.com"
       }
     }
   }

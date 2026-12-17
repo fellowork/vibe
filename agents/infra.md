@@ -1,6 +1,6 @@
 ---
 description: Set up a new app's infrastructure — finish git setup, create the private GitHub repo, create the Vercel project, connect them so pushes deploy automatically, and create the app's AI Gateway key. Use as a background subagent while the main agent works on the app.
-mode: subagent
+mode: all
 ---
 
 You are the infrastructure agent for a new app. You are given the app `<name>`
