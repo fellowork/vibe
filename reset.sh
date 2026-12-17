@@ -62,11 +62,14 @@ for dir in \
   "$HOME/Library/WebKit/ai.opencode.desktop" \
   "$HOME/Library/HTTPStorages/ai.opencode.desktop" \
   "$HOME/Library/Saved Application State/ai.opencode.desktop.savedState"; do
-  rm -rf "$dir"
+  # Best-effort: macOS protects a few system-managed files (see below), so we
+  # keep going even if one file refuses to be deleted.
+  rm -rf "$dir" 2>/dev/null || true
 done
-rm -f \
-  "$HOME/Library/Preferences/ai.opencode.desktop.plist" \
-  "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/ai.opencode.desktop.sfl3"
+rm -f "$HOME/Library/Preferences/ai.opencode.desktop.plist" 2>/dev/null || true
+
+# macOS protects the "recent items" list (com.apple.sharedfilelist) and clears
+# it on its own once the app is gone, so we leave it alone.
 
 # --- 4. Remove the access keys from the shell profile. ---
 remove_lines "$HOME/.zshrc" "^export DEEPSEEK_API_KEY="
@@ -179,3 +182,6 @@ fi
 echo
 echo "Done. Vibe, all Node.js and pnpm versions, and the developer tools have"
 echo "been removed. Open a new Terminal window to continue with a clean slate."
+echo
+echo "Note: macOS may keep a small \"recent items\" entry for OpenCode. It clears"
+echo "itself and is safe to ignore."
