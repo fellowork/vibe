@@ -19,16 +19,16 @@ remove_lines() {
 }
 
 # --- Confirm first: this deletes a lot. ---
-echo "This removes Vibe and everything it installed:"
-echo "  - OpenCode, including all saved conversations and settings"
-echo "  - every Node.js and pnpm version found on this Mac"
-echo "  - the developer tools (Homebrew, Git, Vercel CLI, GitHub CLI)"
-echo "  - your access keys and your stored Git name and email"
-read -r -p "Really remove everything? (yes/ja): " CONFIRM
+echo "Das entfernt Vibe und alles, was installiert wurde:"
+echo "  - OpenCode, inklusive aller gespeicherten Gespräche und Einstellungen"
+echo "  - alle auf diesem Mac gefundenen Node.js- und pnpm-Versionen"
+echo "  - die Entwickler-Werkzeuge (Homebrew, Git, Vercel CLI, GitHub CLI)"
+echo "  - eure Zugangsschlüssel sowie euren hinterlegten Namen und E-Mail"
+read -r -p "Wirklich alles entfernen? (yes/ja): " CONFIRM
 case "$(printf '%s' "$CONFIRM" | tr '[:upper:]' '[:lower:]')" in
   yes | ja) ;;
   *)
-    echo "Cancelled."
+    echo "Abgebrochen."
     exit 0
     ;;
 esac
@@ -85,7 +85,7 @@ remove_lines "$HOME/.zshrc" "^export GH_TOKEN="
 
 # --- 5. Remove Node.js — every version, from every installer, so a reinstall
 #        starts without a wrong or older version getting in the way. ---
-echo "Removing Node.js…"
+echo "Entferne Node.js …"
 
 # Homebrew formulas: `node` and every versioned `node@XX`.
 if command -v brew >/dev/null 2>&1; then
@@ -139,7 +139,7 @@ for p in "${node_pkg_paths[@]}"; do
 done
 
 # --- 6. Remove pnpm — every install location, so no old store or global remains. ---
-echo "Removing pnpm…"
+echo "Entferne pnpm …"
 rm -rf \
   "$HOME/Library/pnpm" \
   "$HOME/.config/pnpm" \
@@ -176,18 +176,18 @@ git config --global --unset user.email >/dev/null 2>&1 || true
 if command -v brew >/dev/null 2>&1; then
   curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh -o /tmp/homebrew-uninstall.sh
   if NONINTERACTIVE=1 /bin/bash /tmp/homebrew-uninstall.sh -q; then
-    echo "Homebrew and its tools removed."
+    echo "Homebrew und seine Werkzeuge wurden entfernt."
   else
-    echo "Homebrew could not be fully removed (it may need your password)."
+    echo "Homebrew konnte nicht vollständig entfernt werden (möglicherweise wird euer Passwort benötigt)."
   fi
   rm -f /tmp/homebrew-uninstall.sh
 else
-  echo "Homebrew is not installed."
+  echo "Homebrew ist nicht installiert."
 fi
 
 echo
-echo "Done. Vibe, all Node.js and pnpm versions, and the developer tools have"
-echo "been removed. Open a new Terminal window to continue with a clean slate."
+echo "Fertig. Vibe, alle Node.js- und pnpm-Versionen sowie die Entwickler-Werkzeuge"
+echo "wurden entfernt. Öffnet ein neues Terminal-Fenster für einen sauberen Neustart."
 echo
-echo "Note: macOS may keep a small \"recent items\" entry for OpenCode. It clears"
-echo "itself and is safe to ignore."
+echo "Hinweis: macOS behält möglicherweise einen kleinen Eintrag unter „Zuletzt"
+echo "benutzt“ für OpenCode. Er verschwindet von selbst und kann gefahrlos ignoriert werden."
