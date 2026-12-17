@@ -68,6 +68,12 @@ rm -f \
   "$HOME/Library/Preferences/ai.opencode.desktop.plist" \
   "$HOME/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/ai.opencode.desktop.sfl3"
 
+# The installer also drops temp files in /tmp. Remove them too so a reinstall
+# starts fully clean, and so a second user on this Mac is not blocked by a
+# file left behind by the first.
+rm -f /tmp/parse-connection.* /tmp/opencode-desktop.dmg 2>/dev/null || true
+rm -rf /tmp/opencode-mount /tmp/opencode.* 2>/dev/null || true
+
 # --- 4. Remove the access keys from the shell profile. ---
 remove_lines "$HOME/.zshrc" "^export DEEPSEEK_API_KEY="
 remove_lines "$HOME/.zshrc" "^export AI_GATEWAY_API_KEY="
