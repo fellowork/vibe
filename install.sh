@@ -183,9 +183,12 @@ download_files() {
 # and `skills` entries in the config, so they stay up to date without reinstalling.
 download_files <<EOF
 https://raw.githubusercontent.com/fellowork/vibe/main/opencode.jsonc $HOME/.config/opencode/opencode.json
-https://raw.githubusercontent.com/fellowork/vibe/main/agents/infra.md $HOME/.config/opencode/agents/infra.md
+https://raw.githubusercontent.com/fellowork/vibe/main/agents/infrastructure-setup-agent.md $HOME/.config/opencode/agents/infrastructure-setup-agent.md
 https://raw.githubusercontent.com/fellowork/vibe/main/commands/sync.md $HOME/.config/opencode/commands/sync.md
 EOF
+
+# Remove the old agent name if a previous install left it behind.
+rm -f "$HOME/.config/opencode/agents/infra.md"
 
 # 12b. Fall back to a random web search provider when no Exa key was provided.
 if [ -z "${EXA_API_KEY:-}" ]; then

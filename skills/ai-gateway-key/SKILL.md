@@ -11,7 +11,7 @@ named after the app, stored as an environment variable — never committed.
 ## When
 
 Use this when an app needs AI features (chat, text generation, structured
-output, etc.). The `infra` subagent normally creates the key during setup; use
+output, etc.). The `infrastructure-setup-agent` subagent normally creates the key during setup; use
 this skill to create it yourself (e.g. for an existing app), to check it, or to
 rotate it.
 

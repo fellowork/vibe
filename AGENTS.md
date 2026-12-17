@@ -53,12 +53,12 @@ Follow the **new-app** skill for the full step-by-step flow. The essentials:
    browser tool — call `browser.tabs.open` with the localhost URL — so the user
    sees the running app directly. If that is not possible, give the URL to the
    user to open themselves. Do this before any Git, GitHub, or Vercel setup.
-3. Spawn the **infra** subagent in the background to finish the git setup,
+3. Spawn the **infrastructure-setup-agent** subagent in the background to finish the git setup,
    create the private GitHub repo, create the Vercel project, and connect them
    so deploys run automatically on every push (`dev` → preview, `main` →
    production). Pass it the app name and the project directory, and keep
    building while it runs.
-4. When the infra subagent reports back, share the preview URL; when the user
+4. When the infrastructure-setup-agent subagent reports back, share the preview URL; when the user
    is ready to go live, follow the **ship** skill (merge `dev` into `main` and
    push).
 
